@@ -225,3 +225,31 @@ def test_short_or_repeated_inside_one_file_is_not_reported(tmp_path: Path) -> No
     write(tmp_path, "b.md", "# 乙\n\n短句。\n")
     findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": "", "skip": []}, docs=True)
     assert not any(item["rule"] == "R18" for item in findings)
+
+
+def test_inline_code_is_not_scanned(tmp_path: Path) -> None:
+    """规则文档把被禁用的写法放进反引号举例，这不是正文用法。"""
+    write(tmp_path, "README.md", "# 规则\n\n不写比喻动词：`守`、`兜底`。\n")
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": "", "skip": []}, docs=True)
+    assert not any(item["rule"] == "R7" for item in findings)
+
+
+def test_fenced_code_is_not_scanned(tmp_path: Path) -> None:
+    write(tmp_path, "README.md", "# 规则\n\n```\n守 / 兜底 / 塞进\n```\n")
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": "", "skip": []}, docs=True)
+    assert not any(item["rule"] == "R7" for item in findings)
+
+
+def test_plain_prose_is_still_scanned(tmp_path: Path) -> None:
+    write(tmp_path, "README.md", "# 规则\n\n这份文档守着旧写法。\n")
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": "", "skip": []}, docs=True)
+    assert any(item["rule"] == "R7" for item in findings)
+
+
+def test_vendored_dirs_are_skipped(tmp_path: Path) -> None:
+    """模型、虚拟环境、第三方包里的 README 不是本项目文档。"""
+    write(tmp_path, ".venv-qwen/README.md", "# 环境\n\n守 兜底\n")
+    write(tmp_path, "models/Qwen3-ASR/README.md", "# 模型\n\n守 兜底\n")
+    write(tmp_path, "site-packages/pkg/README.md", "# 包\n\n守 兜底\n")
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": "", "skip": []}, docs=True)
+    assert findings == []

@@ -128,17 +128,46 @@ def _scan_text(text: str, file: str, line: int = 0) -> list[dict]:
 
 
 def _relative_parts(path: Path, root: Path) -> tuple[str, ...]:
-    """只看 root 之下的部分：绝对路径里的 `D:/data/...` 不该触发 data 跳过规则。"""
+    """只看 root 之下的部分：绝对路径里的盘符段不该触发 data 跳过规则。"""
     try:
         return path.relative_to(root).parts
     except ValueError:
         return path.parts
 
 
+def project_skip(root: Path) -> list[str]:
+    """`readability.json` 的 `skip`：两份文字检查共用同一套扫描范围。
+
+    各写一份"哪些目录不算本项目文字"迟早对不上：一边跳过开发记录，另一边仍把
+    开发记录当交付文字报错。范围交给项目配置一处决定。
+    """
+    try:
+        config = json.loads((root / 'readability.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return []
+    return [str(prefix) for prefix in (config.get('skip') or [])]
+
+
+def _skipped(path: Path, root: Path, skips: list[str]) -> bool:
+    try:
+        rel = path.relative_to(root).as_posix()
+    except ValueError:
+        rel = path.as_posix()
+    return any(rel == prefix or rel.startswith(prefix) for prefix in skips)
+
+
+def _skip_part(part: str) -> bool:
+    """第三方目录按前缀判断：`.venv-qwen` 这种带后缀的环境名总会漏。"""
+    return part in SKIP_DIRS or part.startswith('.venv') or part == 'venv'
+
+
 def _text_files(root: Path, suffixes: set[str]) -> list[Path]:
     files = []
+    skips = project_skip(root)
     for path in root.rglob('*'):
-        if any(part in SKIP_DIRS for part in _relative_parts(path, root)):
+        if any(_skip_part(part) for part in _relative_parts(path, root)):
+            continue
+        if _skipped(path, root, skips):
             continue
         if path.is_file() and path.suffix.lower() in suffixes:
             files.append(path)
@@ -147,8 +176,10 @@ def _text_files(root: Path, suffixes: set[str]) -> list[Path]:
 
 def _python_strings(root: Path) -> list[tuple[Path, int, str]]:
     strings = []
+    skips = project_skip(root)
     for path in sorted(root.rglob('*.py')):
-        if (any(part in SKIP_DIRS for part in _relative_parts(path, root))
+        if (any(_skip_part(part) for part in _relative_parts(path, root))
+                or _skipped(path, root, skips)
                 or path.name in {'text_review.py', 'text_consistency.py'}):
             continue
         try:

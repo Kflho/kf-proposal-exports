@@ -115,3 +115,22 @@ def test_quote_block_is_not_scanned(tmp_path: Path) -> None:
         "> 坚持以战略为先导、政策为抓手、法治为保障。\n\n本组自己的句子。\n", encoding="utf-8")
     findings = MOD.scan(tmp_path)
     assert not any(item["rule"] == "C12" for item in findings)
+
+
+def test_project_skip_is_honored(tmp_path: Path) -> None:
+    """项目在 readability.json 里跳过开发记录，本脚本按同一范围扫描。"""
+    (tmp_path / "readability.json").write_text('{"skip": ["dev-notes/"]}', encoding="utf-8")
+    folder = tmp_path / "dev-notes"
+    folder.mkdir()
+    (folder / "a.md").write_text("随着时代的发展，问题自然会解决。\n", encoding="utf-8")
+    assert MOD.scan(tmp_path) == []
+    (tmp_path / "README.md").write_text("随着时代的发展，问题自然会解决。\n", encoding="utf-8")
+    assert any(item["rule"] == "F30" for item in MOD.scan(tmp_path))
+
+
+def test_venv_variant_dir_is_skipped(tmp_path: Path) -> None:
+    """`.venv-qwen` 这类带后缀的虚拟环境不是本项目文字。"""
+    folder = tmp_path / ".venv-qwen" / "pkg"
+    folder.mkdir(parents=True)
+    (folder / "a.py").write_text("X = '随着时代的发展'\n", encoding="utf-8")
+    assert MOD.scan(tmp_path) == []

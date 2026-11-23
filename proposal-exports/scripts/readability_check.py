@@ -35,7 +35,9 @@ import sys
 from pathlib import Path
 
 SKIP_DIRS = {'.git', 'node_modules', 'dist', 'build', '__pycache__', '.pytest_cache',
-             'dev', 'temp', 'exports'}
+             'dev', 'temp', 'exports', 'models', 'site-packages'}
+# 行内代码是引用/示例，不是正文：`守` / `兜底` 这类被禁用的词常写成反引号里的例子
+CODE_SPAN = re.compile(r'`[^`\n]*`')
 UI_CALL = re.compile(
     r'(new Notice|Notice\(|setText\(|setName\(|setDesc\(|setButtonText\(|setPlaceholder\(|'
     r'setTitle\(|setTooltip\(|addCommand|createEl\(|createDiv\(|\.name:|desc:|label:|text:)'
@@ -155,9 +157,16 @@ def glossary_text(root: Path, config: dict) -> str:
 
 
 def walk(root: Path):
-    """剪枝遍历：node_modules / dist 这些不进（rglob 会先走进去再过滤，大仓库会卡死）。"""
+    """剪枝遍历：node_modules / dist / 第三方包目录不进（rglob 会先走进去再过滤，大仓库会卡死）。
+
+    `.venv*` 用前缀判断：克隆来的模型与虚拟环境目录名带版本后缀（`.venv-qwen`），
+    照名字逐个列举总会漏，扫进去只会把第三方 README 的警告刷满屏。
+    """
     for current, dirs, files in os.walk(root):
-        dirs[:] = [name for name in dirs if name not in SKIP_DIRS]
+        dirs[:] = [name for name in dirs
+                   if name not in SKIP_DIRS
+                   and not name.startswith('.venv')
+                   and name != 'venv']
         for name in sorted(files):
             path = Path(current) / name
             if path.suffix in TEXT_EXT and path.stat().st_size <= 400_000:
@@ -391,11 +400,13 @@ def scan(root: Path, tests: Path | None, config: dict,
     glossary_rel = str(config.get('glossary') or '')
 
     def check(text: str, file: str, line: int, where: str) -> None:
+        # 反引号里是引用或示例（规则文档常把被禁用的写法放进 `…` 举例），按代码处理
+        probe = CODE_SPAN.sub(' ', text)
         # 注释是开发文字：R1–R4（界面读法）不适用，只查 R7–R9
         if where != '注释':
             for rule_id, title, pattern, severity, advice in RULES:
-                match = re.search(pattern, text)
-                if not match or any(word in text for word in allow):
+                match = re.search(pattern, probe)
+                if not match or any(word in probe for word in allow):
                     continue
                 findings.append({
                     'file': file, 'line': line, 'where': where, 'rule': rule_id,
@@ -406,8 +417,8 @@ def scan(root: Path, tests: Path | None, config: dict,
                 })
                 break
             for rule_id, title, pattern, advice in PROSE_RULES:
-                match = re.search(pattern, text)
-                if not match or any(word in text for word in allow):
+                match = re.search(pattern, probe)
+                if not match or any(word in probe for word in allow):
                     continue
                 findings.append({
                     'file': file, 'line': line, 'where': where, 'rule': rule_id,
@@ -417,7 +428,7 @@ def scan(root: Path, tests: Path | None, config: dict,
                 })
                 break
             for rule_id, title, pattern, advice in CONTEXT_RULES:
-                match = re.search(pattern, text)
+                match = re.search(pattern, probe)
                 if not match:
                     continue
                 findings.append({
@@ -430,7 +441,7 @@ def scan(root: Path, tests: Path | None, config: dict,
             # 仓库文档（README / AGENTS / CLAUDE）说明目录结构，路径是内容本身
             if where == '文档' and Path(file).name.lower() not in DOC_PATH_EXEMPT:
                 for rule_id, title, pattern, advice in DOC_PATH_RULES:
-                    match = re.search(pattern, text)
+                    match = re.search(pattern, probe)
                     if not match:
                         continue
                     findings.append({
@@ -443,8 +454,8 @@ def scan(root: Path, tests: Path | None, config: dict,
         for rule_id, title, pattern, advice in DEV_RULES:
             if where == '注释' and rule_id == 'R9':
                 continue
-            match = re.search(pattern, text)
-            if not match or any(word in text for word in allow):
+            match = re.search(pattern, probe)
+            if not match or any(word in probe for word in allow):
                 continue
             findings.append({
                 'file': file, 'line': line, 'where': where, 'rule': rule_id,
@@ -454,7 +465,7 @@ def scan(root: Path, tests: Path | None, config: dict,
             })
             break
         for word in ABBREV + JARGON:
-            if word not in text or word in allow or (gloss and word in gloss):
+            if word not in probe or word in allow or (gloss and word in gloss):
                 continue
             item = terms.setdefault(word, {'word': word, 'count': 0, 'examples': []})
             item['count'] += 1
