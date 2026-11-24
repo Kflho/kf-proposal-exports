@@ -1,0 +1,115 @@
+{
+  "updated": "2026-11-24",
+  "note": "每次人工复查发现的通用表达问题记在这里；官话与行业词按语体判断，不进本表。入表前先在 banned.json 对应分类和 tests/test_text_consistency_rules.py 里登记。",
+  "entries": [
+    {
+      "phrase": "写成了什么",
+      "category": "words",
+      "severity": "error",
+      "source": "中国式现代化课程报告 4.2/4.3（2026-11-24）",
+      "replacement": "改为陈述式标题，写明研究对象与演变",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "各有什么事实",
+      "category": "words",
+      "severity": "error",
+      "source": "中国式现代化课程报告 4.2/4.3（2026-11-24）",
+      "replacement": "改为「事实依据」或「证据」",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "另有交代",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "中国式现代化课程报告 4.2/4.3（2026-11-24）",
+      "replacement": "另有说明",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "接得上",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "中国式现代化课程报告 4.2/4.3（2026-11-24）",
+      "replacement": "能够衔接或对接",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "出现实质调整",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "中国式现代化课程报告 4.2/4.3（2026-11-24）",
+      "replacement": "有实质变化",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "新的尺度",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "中国式现代化课程报告 4.2/4.3（2026-11-24）",
+      "replacement": "新的判断依据",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "所获证据",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "中国式现代化课程报告 4.2/4.3（2026-11-24）",
+      "replacement": "证据",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "旁证意义",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "中国式现代化课程报告 4.2/4.3（2026-11-24）",
+      "replacement": "作为旁证",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "经历了一个变化过程",
+      "category": "ai_patterns",
+      "severity": "warning",
+      "source": "中国式现代化课程报告 4.2/4.3（2026-11-24）",
+      "replacement": "直接写变化本身",
+      "sample": "定位经历了一个变化过程。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "不能当作…引用",
+      "category": "ai_patterns",
+      "severity": "warning",
+      "source": "中国式现代化课程报告 4.2/4.3（2026-11-24）",
+      "replacement": "删除；确需区分时改用肯定句",
+      "sample": "纲要不能当作建议原文引用。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "与结论无关",
+      "category": "ai_patterns",
+      "severity": "warning",
+      "source": "中国式现代化课程报告 4.2/4.3（2026-11-24）",
+      "replacement": "删掉与结论无关的旁白",
+      "sample": "这一点和调研报告结论没有任何关系。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "并不意味着",
+      "category": "ai_patterns",
+      "severity": "warning",
+      "source": "中国式现代化课程报告 4.2/4.3（2026-11-24）",
+      "replacement": "先问这句是否服务于结论；必要的范围限制保留",
+      "sample": "这并不意味着结论已经成立。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "不能据此",
+      "category": "ai_patterns",
+      "severity": "warning",
+      "source": "中国式现代化课程报告 4.2/4.3（2026-11-24）",
+      "replacement": "先问这句是否服务于结论；必要的限制写清条件",
+      "sample": "不能据此判断单个项目的债务压力。",
+      "test": "tests/test_text_consistency_rules.py"
+    }
+  ]
+}

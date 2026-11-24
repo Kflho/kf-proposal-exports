@@ -23,7 +23,7 @@ def write_md(tmp_path, text):
 
 
 def test_banned_phrase_is_error(tmp_path):
-    path = write_md(tmp_path, "## 方案\n\n本方案可以赋能整条产业链。\n")
+    path = write_md(tmp_path, "## 方案\n\n本方案被写成了什么。\n")
     report = text_check.check_file(path)
     assert any(i.code == "banned-phrase" for i in report.errors)
     assert not report.ok
@@ -114,33 +114,29 @@ def test_title_with_verdict_passes(tmp_path):
 
 
 def test_ai_phrase_is_warning(tmp_path):
-    path = write_md(tmp_path, "## 缓存把查询压到 5 ms\n\n通过引入缓存实现查询加速。\n")
+    path = write_md(tmp_path, "## 方案可行\n\n这一点和调研报告结论没有任何关系。\n")
     report = text_check.check_file(path)
     assert any(i.code == "ai-phrase" for i in report.warnings)
 
 
 def test_banned_word_in_title_is_error(tmp_path):
-    path = write_md(tmp_path, "## 全链路方案\n\n正文一句话。\n")
+    path = write_md(tmp_path, "## 共建被写成了什么\n\n正文一句话。\n")
     report = text_check.check_file(path)
     assert any(i.code == "banned-phrase" for i in report.errors)
 
 
-def test_allow_context_passes(tmp_path):
-    path = write_md(tmp_path, "## 控制闭环保持稳定\n\n控制闭环保持稳定。\n")
+def test_official_jargon_is_not_ai_flavor(tmp_path):
+    """官话/行业词是语体问题，不按 AI 味报错。"""
+    path = write_md(tmp_path, "## 控制闭环保持稳定\n\n本方案赋能产业链，形成闭环，具有里程碑意义。\n")
     report = text_check.check_file(path)
     assert not [i for i in report.errors if i.code == "banned-phrase"]
 
 
-def test_control_theory_contexts_pass(tmp_path):
-    """闭环传递矩阵/闭环特征多项式是控制术语，不是 AI 高频词。"""
-    text = ("## 闭环传递矩阵与题目要求一致\n\n"
-            "闭环传递矩阵逐点一致，闭环特征多项式等于 gamma(s)。\n")
-    report = text_check.check_file(write_md(tmp_path, text))
-    assert not [i for i in report.errors if i.code == "banned-phrase"]
-
-
-def test_plain_closed_loop_still_errors(tmp_path):
-    """去掉固定搭配后，裸「闭环」仍按 AI 高频词报错。"""
-    path = write_md(tmp_path, "## 形成闭环\n\n形成闭环。\n")
+def test_shared_word_list_flags_new_phrases(tmp_path):
+    """banned.json 是两套文字检查的共享词表；新增词两边都要能报。"""
+    path = write_md(tmp_path, "## 共建被写成了什么\n\n文件对途径另有交代，规则接得上。\n")
     report = text_check.check_file(path)
-    assert any(i.code == "banned-phrase" for i in report.errors)
+    assert any(i.code == "banned-phrase" and "写成了什么" in i.message
+               for i in report.errors)
+    assert any(i.code == "colloquial" and "另有交代" in i.message
+               for i in report.warnings)

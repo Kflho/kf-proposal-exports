@@ -112,9 +112,8 @@ def test_figure_numbering(tmp_path: Path):
 
 def test_quote_block_is_not_scanned(tmp_path: Path) -> None:
     (tmp_path / "摘录.md").write_text(
-        "> 坚持以战略为先导、政策为抓手、法治为保障。\n\n本组自己的句子。\n", encoding="utf-8")
-    findings = MOD.scan(tmp_path)
-    assert not any(item["rule"] == "C12" for item in findings)
+        "> 随着时代的发展，问题自然会解决。\n\n本组自己的句子。\n", encoding="utf-8")
+    assert MOD.scan(tmp_path) == []
 
 
 def test_project_skip_is_honored(tmp_path: Path) -> None:
@@ -125,7 +124,7 @@ def test_project_skip_is_honored(tmp_path: Path) -> None:
     (folder / "a.md").write_text("随着时代的发展，问题自然会解决。\n", encoding="utf-8")
     assert MOD.scan(tmp_path) == []
     (tmp_path / "README.md").write_text("随着时代的发展，问题自然会解决。\n", encoding="utf-8")
-    assert any(item["rule"] == "F30" for item in MOD.scan(tmp_path))
+    assert any(item["rule"] == "BANNED-PATTERN" for item in MOD.scan(tmp_path))
 
 
 def test_venv_variant_dir_is_skipped(tmp_path: Path) -> None:

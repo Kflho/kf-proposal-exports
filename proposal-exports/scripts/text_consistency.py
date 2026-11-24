@@ -8,12 +8,16 @@ patterns in **user-facing** text:
 
 - README.md, SKILL.md and references/*.md;
 - Chinese string literals in runtime scripts (CLI help, errors, output);
+- the shared word list `assets/text/banned.json` (words / colloquial /
+  ai_patterns / patterns), also read by `text_check.py`;
 - with --exports: report text plus figure links, alt text, captions, figure
   numbering and orphan images under bin/exports.
 
 It cannot judge context like humanizer-zh does.  Findings marked ERROR block the
-release; WARNING asks for an editorial pass.  For a real rewrite, load the
-humanizer-zh skill and edit the few flagged lines by hand.
+release; WARNING asks for an editorial pass.  Official/register words such as
+赋能、闭环、抓手、链路、里程碑、综上所述 are **not** AI-flavor findings; their
+fit is judged against the target register in references/text-quality.md.  For a
+real rewrite, load the humanizer-zh skill and edit the few flagged lines by hand.
 
 Usage:
     python scripts/config/text_review.py --root .
@@ -35,7 +39,7 @@ HUMANIZER = 'humanizer-zh 2026-09-23 (31 patterns)'
 RULES = [
     ('A1', '不是 X，而是 Y', r'不是[^。\n]{0,30}而是', 'warning',
      '假对比；两部分都有信息才保留，否则直接陈述'),
-    ('A4', '起跑式铺垫', r'(在当今|随着[^。\n]{0,25}(的发展|时代的到来)|众所周知|不难发现|值得一提的是)',
+    ('A4', '起跑式铺垫', r'(在当今|众所周知|不难发现|值得一提的是)',
      'error', '删掉铺垫，直接从事实开始'),
     ('A5', '与假想敌辩论', r'(有人会说|很多人认为|也许你会问)', 'warning',
      '没有真实反方时删掉'),
@@ -43,20 +47,12 @@ RULES = [
      '顺序不是重点时改成普通叙述'),
     ('B9', '限定词堆叠', r'(可能|或许|也许|似乎|大概)[^。\n]{0,12}(可能|或许|也许|似乎|大概)',
      'warning', '保留一个真实的不确定程度'),
-    ('C12', 'AI 高频词', r'(赋能|闭环|抓手|颗粒度|底层逻辑|顶层设计|生态位|范式|协同|沉淀|链路|心智|势能|护城河)',
-     'error', '换成具体动作/对象，或删掉'),
-    ('C13', '意义拔高', r'(标志着|里程碑|开启新篇章|具有深远意义|至关重要|意义重大)', 'error',
-     '写清楚实际影响，不要替读者下结论'),
     ('C14', '模糊关联', r'(业内人士|专家表示|研究表明|数据显示|有分析称)', 'warning',
      '补来源；补不了就保留不确定性'),
     ('C15', '句尾补充式拔高', r'，\s*(这|它)(不仅仅|更是|正)[^。\n]{0,30}', 'warning',
      '后半句没有新信息就删'),
-    ('C16', '宣传语', r'(完美|极致|全新|一站式|无缝|领先|颠覆|颠覆性)', 'error',
-     '换成可验证的功能/条件'),
     ('C17', '借权威', r'(正如[^，。\n]{0,12}所说|大师[^，。\n]{0,8}曾)', 'warning',
      '没有出处就删'),
-    ('E22', '客服腔', r'(感谢您的|如有疑问|请随时|希望对您有帮助)', 'error',
-     '文档不需要客服话术'),
     ('E24', '首句复读标题', r'^#\s+(.+)\n+(?:\1)', 'warning',
      '标题后直接给信息，不要重复标题'),
     ('E25', '谈论上一稿', r'(上一版|这次修改|如前所述|前文提到)', 'warning',
@@ -66,33 +62,49 @@ RULES = [
      r'[^。，；：！？、\n「」（）()"\'“”‘’*+−\-/|]{0,10}的'
      r'[^。，；：！？、\n「」（）()"\'“”‘’*+−\-/|]{0,10}的', 'warning',
      '拆句或删掉冗余的'),
-    ('F27', '进行＋动词', r'进行(了)?[\u4e00-\u9fff]{2}', 'warning',
-     '直接用动词'),
-    ('F30', '随着……的发展', r'随着[^。\n]{0,20}的发展', 'error',
-     '直接从具体变化写起'),
-    ('F31', '套话收尾', r'(总而言之|综上所述|希望本文|让我们一起|未来可期|拭目以待)', 'error',
-     '删掉，或换成具体下一步'),
 ]
+
+BANNED_PATH = Path(__file__).resolve().parents[1] / 'assets' / 'text' / 'banned.json'
+
+
+def load_banned_rules(
+    path: Path | None = None,
+) -> tuple[list[tuple[str, str, str, str, str]], dict[str, list[str]]]:
+    """读取共享词表；与 text_check.py 用同一份文件，避免两套规则漂移。"""
+    target = path or BANNED_PATH
+    try:
+        data = json.loads(target.read_text(encoding='utf-8-sig'))
+    except (OSError, ValueError):
+        return [], {}
+    allow = {
+        str(word): [str(context) for context in contexts]
+        for word, contexts in (data.get('allow_context') or {}).items()
+    }
+    rules: list[tuple[str, str, str, str, str]] = []
+    for word in data.get('words') or []:
+        rules.append(('BANNED-WORD', '词表禁用词', re.escape(str(word)), 'error',
+                      '换成具体表述；词表见 assets/text/banned.json'))
+    for word in data.get('colloquial') or []:
+        rules.append(('BANNED-COLLOQUIAL', '口语/行话', re.escape(str(word)), 'warning',
+                      '换成学术书面语；词表见 assets/text/banned.json'))
+    for pattern in data.get('ai_patterns') or []:
+        rules.append(('BANNED-AI', '空泛/翻译腔句式', str(pattern), 'warning',
+                      '补条件、对象和结果；词表见 assets/text/banned.json'))
+    for pattern in data.get('patterns') or []:
+        rules.append(('BANNED-PATTERN', '套话开头', str(pattern), 'error',
+                      '删掉铺垫，直接从事实开始；词表见 assets/text/banned.json'))
+    return rules, allow
+
+
+BANNED_RULES, BANNED_ALLOW = load_banned_rules()
 
 SKIP_DIRS = {
     '.git', '__pycache__', 'temp', 'tests', '.pytest_cache', 'dev',
     'node_modules', 'dist', 'build', 'data', 'exports', '.venv', 'venv',
     '.mypy_cache', '.ruff_cache', 'technical_solution_docs', 'research',
-    # 本地调研快照（别的 skill / 网页的原始拷贝，不发版）：其中的文字不是本 skill 的
-    '.research',
+    # 本地调研快照 / 设计记录 / 演示与生成产物：不是对外交付文字
+    '.research', 'design-notes', 'deck', 'deckwork',
 }
-TECH_ALLOW = {
-    '链路': re.compile(r'(下载|网络|远程|数据|全|这条|处理|调用|音频|视频|字幕|端到端)链路|链路(层|不可用|正常|中断)'),
-    '闭环': re.compile(r'(三步|流程|业务|反馈|控制|自动|速度|电流|位置|姿态)闭环|'
-                       r'闭环(系统|流程|极点|特征多项式|特征值|矩阵|传递|增益|'
-                       r'直流增益|性能|动态|回路|控制|误差|响应|稳定|稳态|阻尼|'
-                       r'零点|带宽|频域|时域|内部模态)|闭环\s*\$?A\s*\+\s*BK'),
-    '完美': re.compile(r'完美(正确|匹配|对齐|同步)'),
-    # 「协同」单用是 AI 高频词；与开发/检查/规范这类词组成复合词时是专业说法
-    '协同': re.compile(r'协同(开发|工作|编辑|通信|分工|规范|检查|调试|评审)'),
-    '——': re.compile(r'xx——序号|——序号'),
-}
-# 规则表本身要引用禁用词做例子（「营销腔：一键、无缝、彻底、完美、领先」），不按内容判
 EXEMPT_FILES = {'references/text-review.md', 'references/text-quality.md'}
 MARKDOWN = {'.md', '.mdx'}
 EXPORT_TEXT = {'.md', '.mdx', '.txt', '.html', '.htm'}
@@ -104,15 +116,26 @@ def strip_quotes(text: str) -> str:
     return "\n".join(line for line in text.splitlines() if not line.lstrip().startswith(">"))
 
 
+FENCE = re.compile(r'```.*?```', re.S)
+INLINE_CODE = re.compile(r'`[^`\n]*`')
+
+
+def strip_code(text: str) -> str:
+    """去掉围栏代码块与行内代码：规则示例、命令、路径不是交付文字。"""
+    text = FENCE.sub(lambda match: '\n' * match.group(0).count('\n'), text)
+    return INLINE_CODE.sub('', text)
+
+
 def _scan_text(text: str, file: str, line: int = 0) -> list[dict]:
     findings = []
-    for rule_id, title, pattern, severity, advice in RULES:
+    for rule_id, title, pattern, severity, advice in RULES + BANNED_RULES:
         for match in re.finditer(pattern, text, re.MULTILINE):
             line_no = line + text[:match.start()].count('\n')
             line_text = text.splitlines()[line_no - line] if text.splitlines() else ''
-            allow = TECH_ALLOW.get(match.group(0))
-            if allow and allow.search(line_text):
-                continue
+            if rule_id.startswith('BANNED-'):
+                contexts = BANNED_ALLOW.get(match.group(0)) or []
+                if any(context in line_text for context in contexts):
+                    continue
             if rule_id == 'F26' and line_text.strip().startswith('|'):
                 continue
             findings.append({
@@ -180,7 +203,7 @@ def _python_strings(root: Path) -> list[tuple[Path, int, str]]:
     for path in sorted(root.rglob('*.py')):
         if (any(_skip_part(part) for part in _relative_parts(path, root))
                 or _skipped(path, root, skips)
-                or path.name in {'text_review.py', 'text_consistency.py'}):
+                or path.name in {'text_review.py', 'text_consistency.py', 'text_check.py'}):
             continue
         try:
             tree = ast.parse(path.read_text(encoding='utf-8-sig',
@@ -279,7 +302,7 @@ def scan(root: Path, include_exports: bool = False) -> list[dict]:
                                           errors='replace')
                 except OSError:
                     continue
-                findings.extend(_scan_text(strip_quotes(text), rel, 0))
+                findings.extend(_scan_text(strip_code(strip_quotes(text)), rel, 0))
             findings.extend(_scan_export_artifacts(exports, root))
         return findings
     for path in _text_files(root, MARKDOWN):
@@ -290,7 +313,7 @@ def scan(root: Path, include_exports: bool = False) -> list[dict]:
             text = path.read_text(encoding='utf-8-sig', errors='replace')
         except OSError:
             continue
-        findings.extend(_scan_text(strip_quotes(text), rel, 0))
+        findings.extend(_scan_text(strip_code(strip_quotes(text)), rel, 0))
     for path, line, text in _python_strings(root):
         rel = path.relative_to(root).as_posix()
         findings.extend(_scan_text(text, rel, line - 1))
