@@ -48,7 +48,7 @@ metadata:
 
 ## 范围外
 
-纯代码/算法实现、纯数据分析、网页前端交给对应 skill。
+纯代码/算法实现、纯数据分析、网页前端交给对应 skill。产物放在哪、项目登记与网盘分层去 `kf-resources-management`；文档排版与格式转换、Word 与 PDF 互转去 `kf-personal-service`。
 
 ## 面向用户的界面文字
 
