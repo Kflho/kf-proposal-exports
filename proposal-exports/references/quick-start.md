@@ -93,7 +93,7 @@ python scripts/check_symbols.py out/route.svg
 
 > **交付物是 PPT 时的收尾**：本 skill 出 SVG，而申报书常要交 PPT。流程是
 > `render_svg.py` 出 PNG → `update_pptx_images.py` 换图。换图前先 `--list` 看清包内
-> 条目与尺寸，再干跑一次确认清单（脚本会**报出尺寸变化**：若新图与包内旧图尺寸不一致，
+> 条目与尺寸，再干执行一次确认清单（脚本会**报出尺寸变化**：若新图与包内旧图尺寸不一致，
 > PPT 里会被拉伸，须先把渲染尺寸对齐——`render_svg.py` 的窗口按 `viewBox × scale` 取整，
 > 与旧图差几个像素是常见的，例如 `viewBox 878` 出 1756 而旧图是 1760）。
 

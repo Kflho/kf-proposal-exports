@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""deck_fonts.py — 按字体规范给每个 run 写死中英分工（默认干跑，不写盘）。
+"""deck_fonts.py — 按字体规范给每个 run 硬编码中英分工（默认干跑，不写盘）。
 
 规范（`project note` → 论文撰写 → 字体）：**标题黑体、正文宋体、英文 Times New Roman**。
 pptxgenjs 的 `fontFace` 只写一个 `a:latin`，中文靠 PowerPoint 系统回退，换机器就变字宽、

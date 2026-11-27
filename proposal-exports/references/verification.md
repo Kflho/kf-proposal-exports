@@ -87,7 +87,7 @@ python scripts/render_svg.py 图1.svg --png out/zoom.png --crop "300 540 600 60"
 - `REVIEW REQUIRED` → 逐条目视，把理由写进自检记录；
 - `NOT AUDITABLE`（exit 2）→ **不得当成通过**（依赖缺失 / 无文字 / 无法解析）。
 
-`check_overlap.py` 只是源码级预检（快、能当场提示），交付以渲染后的 `PASS` 为准。
+`check_overlap.py` 只是源码级预检（快、能立即提示），交付以渲染后的 `PASS` 为准。
 
 ## 4. 目视验收方法
 
