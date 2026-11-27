@@ -66,18 +66,18 @@
 
 MATLAB 数据图的实现由共享库 `matlab-project-utils`（`visualizations/run_visualization`、
 `plots/export_fig_paper`）负责；**产物标准**（PNG/600 dpi、双语路径、标题单行、重跑清理、
-目视）在本 skill 的 `references/matlab-figures.md`，实现与标准分开放。
+目视）在本 skill 的 `<kf-standard>/references/matlab-figures.md`，实现与标准分开放。
 
 **本 skill 不管**：数据图的绘图实现（曲线/分布/柱状怎么画）、`run_visualization` 的内部实现、
 论文/Note 的图片引用同步——这些归 `paper-experiment` / `matlab-project-utils`；
-**产物标准**（PNG/分辨率/双语路径/标题/导出/目视）见 `references/matlab-figures.md`。
+**产物标准**（PNG/分辨率/双语路径/标题/导出/目视）见 `<kf-standard>/references/matlab-figures.md`。
 
 **上游**：写作/评审类 skill 给出正文与术语口径 → 本 skill 出图并核对一致性。
 **下游**：图交付后，正文里的"如图 N 所示"、图号、图注由文档侧统一编号；
 若图随文提交，图的指标表述要与正文考核指标逐字对齐。
 
 与其他 skill 的分工：**数据图**→ 实现走 `paper-experiment` / `matlab-project-utils`，
-产物规范走 `references/matlab-figures.md`；
+产物规范走 `<kf-standard>/references/matlab-figures.md`；
 **论文投稿插图**→ 期刊图表规范（caption/字号/分辨率/矢量图要求）；
 **页片的生成/编辑**→ 本 skill 的 `ppt-deck.md`（新生成）+ 官方 `pptx` skill（改已有 `.pptx`、OOXML、
 `add_slide`/`clean`/`validate`）；**文字规范**→ `references/text-quality.md`（标题 action title、禁用词、

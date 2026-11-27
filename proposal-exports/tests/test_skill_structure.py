@@ -83,12 +83,11 @@ def test_ppt_capability_files_exist():
         assert (SKILL_DIR / rel).is_file(), f"缺 {rel}"
 
 
-def test_matlab_figure_assets_and_reference_exist():
-    for rel in ("assets/matlab/export_figure.m",
-                "assets/matlab/figure_cases.m"):
-        assert (SKILL_DIR / rel).is_file(), f"缺 {rel}"
-    ref = (SKILL_DIR / "references/matlab-figures.md").read_text(encoding="utf-8")
-    assert "export_figure" in ref and "figure_cases.m" in ref
+def test_matlab_figure_reference_points_to_standard():
+    """MATLAB 出图的规范与封装随配图规范迁到 kf-standard，本仓只留指针。"""
+    text = SKILL_MD.read_text(encoding="utf-8")
+    assert "<kf-standard>/references/matlab-figures.md" in text
+    assert "<kf-standard>/assets/matlab/export_figure.m" in text
 
 
 def test_new_scripts_have_docstring_and_main_guard():

@@ -38,8 +38,8 @@ git -C <目标目录> sparse-checkout set skills/nature-paper2ppt skills/nature-
 | 产物 | `output/final_presentation_cn.pptx`、`output/qa_report.md`、`output/assets/figures/`、`output/asset_manifest.md` |
 | 回来必查 | 它自己的 `qa_report.md`（high 级问题=0）+ 本仓 `deck_check.py` + `text_check.py` + 预览逐页目视 |
 
-`nature-paper2ppt` 的设计/排版规则（页面密度、版式族、反模板、对齐、中文去套话）见该 skill 的 `references/design-and-layout.md`；
-本仓 `references/ppt-deck.md` 只引用、不重写。它的审计脚本 `scripts/audit_pptx_quality.py`
+`nature-paper2ppt` 的设计/排版规则（页面密度、版式族、反模板、对齐、中文去套话）见该 skill 的 `<nature-paper2ppt>/references/design-and-layout.md`；
+本仓 `references/ppt-deck.md` 只引用、不重写。它的审计脚本 `<nature-paper2ppt>/scripts/audit_pptx_quality.py`
 （纯 python-pptx 读 OOXML：出界、文字过载、图片裁剪、小图、近身对齐、AI 模板短语）由
 `scripts/deck_gate.py` 自动接上。
 

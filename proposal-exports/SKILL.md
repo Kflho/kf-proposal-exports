@@ -17,17 +17,17 @@ metadata:
 
 # Proposal Exports — 中文申报材料：配图 + 页片 + MATLAB 图产物
 
-流程：结构与文案先定，画完自检，交付目视。跨机协作与开发流程走 `kf-personal-development` 的 `references/skill-dev.md`。
+流程：结构与文案先定，画完自检，交付目视。跨机协作与开发流程走 `kf-personal-development` 的 `<kf-dev>/references/skill-dev.md`。
 
 ## 交付物
 
 | 交付物 | 产物 | 规则与检查 |
 | --- | --- | --- |
-| **配图** | 自包含 SVG（可导入 PPT/WPS 再编辑），或 PNG | 本文件 + `references/figure-types.md`、5 个 SVG 检查脚本 |
+| **配图** | 自包含 SVG（可导入 PPT/WPS 再编辑），或 PNG | `<kf-standard>/references/figure-types.md`（规范）+ `<kf-standard>/scripts/` 的 5 个 SVG 检查脚本（工具） |
 | **页片（PPT）** | 可编辑 `.pptx` + 每页口播备注 + 预览 PNG | `references/ppt-deck.md` + `deck_gate.py`（字体/几何/文字/外部审计）、`deck_fonts.py`、`render_pptx_png.py` |
 | **文字**（页片标题/要点/报告段落） | 页计划、标题序列、正文 | `references/text-quality.md` + `text_check.py`、`text_consistency.py` |
 | **界面文字**（弹窗/状态栏/提示） | 只写当前状态或要求操作 | `references/text-quality.md`「用户交互文字」一节 |
-| **MATLAB 数据图产物** | PNG（论文/报告图），中英双语路径 | `references/matlab-figures.md` + `assets/matlab/export_figure.m` + 共享库 `matlab-project-utils` |
+| **MATLAB 数据图产物** | PNG（论文/报告图），中英双语路径 | `<kf-standard>/references/matlab-figures.md` + `<kf-standard>/assets/matlab/export_figure.m` + 共享库 `matlab-project-utils` |
 
 ## 能力分层
 
@@ -36,11 +36,11 @@ metadata:
 | 层 | 内容 | 何时加载 |
 | --- | --- | --- |
 | **常驻** | 本文件：触发、画布与令牌、工作流、规则、脚本表 | 每次会话 |
-| **选择性** | `references/`：画图取 [figure-types](references/figure-types.md)；页片取 [ppt-deck](references/ppt-deck.md)；文字取 [text-quality](references/text-quality.md)/[text-norms](references/text-norms.md)；外部能力取 [external-deck](references/external-deck.md)；生成器取 [deck-generator](references/deck-generator.md)；模板取 [deck-template](references/deck-template.md)；审美取 [deck-critique](references/deck-critique.md)；目视取 [verification](references/verification.md)；MATLAB 取 [matlab-figures](references/matlab-figures.md) | 流程走到那一步 |
+| **选择性** | `references/`：画图取 `<kf-standard>/references/figure-types.md`；页片取 [ppt-deck](references/ppt-deck.md)；文字取 [text-quality](references/text-quality.md)/[text-norms](references/text-norms.md)；外部能力取 [external-deck](references/external-deck.md)；生成器取 [deck-generator](references/deck-generator.md)；模板取 [deck-template](references/deck-template.md)；审美取 [deck-critique](references/deck-critique.md)；目视取 [verification](references/verification.md)；MATLAB 取 `<kf-standard>/references/matlab-figures.md` | 流程走到那一步 |
 | **交付前一次** | `deck_gate.py`（字体 → 静态 → 文字 → 审美 → 外部审计）+ 预览 PNG | 闸门调用 |
 
-> 图片排版调整：先调版式，再调文案；版式定了跑 `check_overlap.py` / `check_symbols.py`，最后目视。
-> 画布、设计语言、引擎选型见 [figure-engine.md](references/figure-engine.md)。
+> 图片排版调整：先调版式，再调文案；版式定了跑 `<kf-standard>/scripts/check_overlap.py` / `check_symbols.py`，最后目视。
+> 画布、设计语言、引擎选型见 `<kf-standard>/references/figure-engine.md`。
 
 ## 审美
 
@@ -60,7 +60,7 @@ metadata:
 | --- | --- | --- | --- |
 | 1 页计划 | 每页一句结论作标题；列证据（图/公式/表）与口播 | `deck-plan.md` | 标题写话题 = 返工 |
 | 2 定令牌 | 选浅/深色、字号、边距；拷 `assets/deck/gen_deck.js` | `gen_deck.js` 常量段 | 一页一个样 |
-| 3 备素材 | 公式走 `formula_png.py`；图走本 skill 的图流程；表用原生表格 | PNG + `sizes.json` | 公式白底、图被拉伸 |
+| 3 备素材 | 公式走 `formula_png.py`；图走 kf-standard 的配图流程；表用原生表格 | PNG + `sizes.json` | 公式白底、图被拉伸 |
 | 4 生成 | `node gen_deck.js` | `.pptx` + 每页 notes | 中文标点孤行、下标写成 `u_r` |
 | 5 自检 | `deck_gate.py`（字体 → 静态 → 文字 → **审美评估** → 外部审计）→ `render_pptx_png.py` → 逐页目视 | 报告 + `*_critique.md` + 预览 PNG | 闸门 0 error、critique 无 FAIL |
 
@@ -72,21 +72,21 @@ metadata:
 | --- | --- | --- | --- |
 | 1 定结构 | 明确这张图回答什么问题（谁支撑谁、先后、谁负责），画出格子再写文字 | 结构说明（版式草图 + 每格写什么） | 结构没定就调字号 = 返工 |
 | 2 定文案 | 每格文字先写成纯文本，逐条核对术语、称谓、指标写法 | 文案清单 | 文案进 SVG 后再改，坐标要跟着动 |
-| 3 画 | 用 `assets/template.svg` 起手；只改文案与坐标 | SVG 文件 | 一处改字号，全列跟着改 |
-| 4 机器自检 | 渲染 + 越界/压线 + 禁用符号 + 文字清单 | 自检记录 | 必须完成；缺一项按未交付处理 |
+| 3 画 | 用 `<kf-standard>/assets/template.svg` 起手；只改文案与坐标 | SVG 文件 | 一处改字号，全列跟着改 |
+| 4 机器自检 | 跑 `<kf-standard>/scripts/` 的 render_svg、check_overlap、check_spacing、check_symbols、audit_text | 自检记录 | 必须完成；缺一项按未交付处理 |
 | 5 目视验收 | 看渲染图；可疑区域裁切放大再看 | 目视结论 | 按 7px 净距检查 |
 
 图给他人（导师/总体组/评审）看时，第 1 步先把结构发出去确认。
 
 ## 规则
 
-19 条配图与页片规则见 [references/rules.md](references/rules.md)；先读它再画/再做页片。三类图版式与连线规范见 [figure-types.md](references/figure-types.md)。
+19 条配图与页片规则见 [references/rules.md](references/rules.md)；先读它再画/再做页片。三类图版式与连线规范见 `<kf-standard>/references/figure-types.md`。
 
 脚本：
 
 | 阶段 | 脚本 |
 | --- | --- |
-| 配图 | `scripts/check_overlap.py`、`scripts/check_symbols.py`、`scripts/check_connectors.py`、`scripts/check_consistency.py`、`scripts/check_spacing.py`、`scripts/render_svg.py`、`scripts/audit_text.py`、`scripts/svg_to_pdf.py` |
+| 配图 | 工具随规范在 kf-standard：`<kf-standard>/scripts/check_overlap.py`、`check_symbols.py`、`check_connectors.py`、`check_consistency.py`、`check_spacing.py`、`render_svg.py`、`audit_text.py`、`svg_to_pdf.py` |
 | 页片 | `scripts/formula_png.py`、`scripts/deck_check.py`、`scripts/text_check.py`、`scripts/deck_fonts.py`、`scripts/deck_gate.py`、`scripts/deck_spec.py`、`scripts/deck_template.py`、`scripts/deck_critique.py`、`scripts/render_pptx_png.py`、`scripts/update_pptx_images.py`、`scripts/fit_pptx_frames.py` |
 | 文本 | `scripts/text_consistency.py`、`scripts/readability_check.py`、`scripts/note_dedup.py` |
 
@@ -104,7 +104,7 @@ metadata:
 
 | 触发 | 先读 | 产物 |
 | --- | --- | --- |
-| 画申报结构图 / 框架 / 路线 / 计划矩阵 | [figure-types](references/figure-types.md) + [figure-engine](references/figure-engine.md) | SVG + 5 个几何/记法检查 |
+| 画申报结构图 / 框架 / 路线 / 计划矩阵 | `<kf-standard>/references/figure-types.md` + `<kf-standard>/references/figure-engine.md` | SVG + 5 个几何/记法检查 |
 | 做或改页片、套模板、维护生成器 | [ppt-deck](references/ppt-deck.md) / [deck-template](references/deck-template.md) / [deck-generator](references/deck-generator.md) | pptx + `deck_gate` |
 | 评估审美、写评审理由 | [deck-critique](references/deck-critique.md) | `*_critique.md` |
 | 写申报书 / 方案 / 报告文字 | [project-content](references/project-content.md) + [text-quality](references/text-quality.md) + [text-norms](references/text-norms.md) | 段落 |
@@ -112,4 +112,4 @@ metadata:
 | 交付前自检 | [verification](references/verification.md) + [quality](references/quality.md) + [quick-start](references/quick-start.md) | 打勾清单 |
 | 外部能力（数据图/审计/原生 PPT） | [external-calls](references/external-calls.md) + [external-deck](references/external-deck.md) | 调用 |
 
-参考：[figure-types](references/figure-types.md) [design-tokens](references/design-tokens.md) [style-tokens](references/style-tokens.md) [indicator-wording](references/indicator-wording.md) [graphviz-usage](references/graphviz-usage.md) [case-notes](references/case-notes.md)
+参考：规范见 `<kf-standard>/references/` 的 figure-types、design-tokens、style-tokens、indicator-wording、graphviz-usage；本仓另有 [case-notes](references/case-notes.md)

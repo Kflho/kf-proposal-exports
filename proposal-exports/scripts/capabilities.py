@@ -36,15 +36,6 @@ class Capability:
 
 
 CAPABILITIES: list[Capability] = [
-    Capability("配图-几何自检", "scripts/check_overlap.py", "SKILL.md", "test_capabilities"),
-    Capability("配图-禁用符号", "scripts/check_symbols.py", "SKILL.md", "test_capabilities"),
-    Capability("配图-框间距", "scripts/check_spacing.py", "SKILL.md", "test_capabilities"),
-    Capability("配图-连线端点", "scripts/check_connectors.py", "SKILL.md", "test_figure_checks"),
-    Capability("配图-视觉一致性", "scripts/check_consistency.py", "SKILL.md", "test_figure_checks"),
-    Capability("配图-SVG 渲染", "scripts/render_svg.py", "SKILL.md", None),
-    Capability("配图-文字清单", "scripts/audit_text.py", "SKILL.md", None),
-    Capability("配图-SVG→PDF", "scripts/svg_to_pdf.py", "references/external-calls.md", "test_svg_to_pdf"),
-    Capability("配图-从内容生成", "scripts/layout_flow.py", "SKILL.md", "test_layout_flow"),
     Capability("页片-公式 PNG", "scripts/formula_png.py", "references/ppt-deck.md", "test_formula_png"),
     Capability("页片-静态自检+令牌", "scripts/deck_check.py", "references/ppt-deck.md",
                "test_deck_check", gate="deck_check"),
@@ -63,15 +54,11 @@ CAPABILITIES: list[Capability] = [
                "test_text_consistency"),
     Capability("文本-笔记去重与引用", "scripts/note_dedup.py", "references/text-quality.md",
                "test_note_dedup"),
-    Capability("MATLAB 出图封装", "assets/matlab/export_figure.m", "references/matlab-figures.md", None),
 ]
 
 # 显式登记的缺口：没有自动测试、靠人工或外部能力覆盖。新增缺口要写在这里。
-EXPECTED_GAPS = {
-    "配图-SVG 渲染",
-    "配图-文字清单",
-    "MATLAB 出图封装",
-}
+# 配图与 MATLAB 能力随规范迁到 kf-standard，本仓不再登记对应缺口。
+EXPECTED_GAPS = set()
 
 
 def status(item: Capability) -> str:

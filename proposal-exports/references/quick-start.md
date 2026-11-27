@@ -22,7 +22,7 @@ python scripts/render_pptx_png.py out/deck.pptx --out out/preview
 # 拷 assets/matlab/export_figure.m 到项目；MATLAB 里：
 #   export_figure(fig, outDir, 'name');          % 报告/PPT，默认 7.5 in
 #   export_figure(fig, outDir, 'name', 5.5);     % 论文单栏
-# 单图/循环/分栏/半对数用例见 references/matlab-figures.md
+# 单图/循环/分栏/半对数用例见 <kf-standard>/references/matlab-figures.md
 
 # ---- 路线图：拷案例 → 改 ROWS → 生成 → 5 项检查 → 渲染 ----
 python scripts/layout_flow.py assets/deck/cases_route.py --out out/route.svg --apply
@@ -48,18 +48,18 @@ python scripts/check_symbols.py out/route.svg
 
 | 脚本 | 用途 | 关键参数 |
 | --- | --- | --- |
-| `scripts/tokens.py` | **设计令牌唯一真源**：Wong 色板、成品 pt 字号档、线宽、间距（见 `references/design-tokens.md`） | 被各 spec `import` |
-| `scripts/layout_flow.py` | **首选（图）**：从内容生成"行 × 栏"式图，自带生成前断言与生成后回读 | `cases.py --out 图.svg [--apply] [--report]` |
-| `scripts/gv_figure.py` | 遗留/备选：声明式 Graphviz 出图 + 中文 DP 断行（需装 `dot`） | `spec.py --out 图.svg --fit 11.2x6.3 [--png]` |
-| `scripts/_wrap_dp.py` | 中文断行器（DP：标点不入行首 / 行宽均衡 / 末行不过短） | 被 `gv_figure.py`、`layout_flow.py` 调用 |
-| `scripts/render_svg.py` | 无头浏览器渲染 SVG → PNG，支持裁切放大与指定画布 | `--png out.png` `--crop "x y w h"` `--scale 2` `--size 1600x900` |
-| `scripts/svg_to_pdf.py` | SVG → PDF（Edge 打印；供外部碰撞/字号审计读取真实几何） | `svg --out out.pdf [--engine cairo]` |
-| `scripts/check_overlap.py` | 文字包围盒 vs 线段/折线/矩形边框，报越界与压线 | `paths...` `--pad 12` `--json` |
-| `scripts/check_consistency.py` | **视觉语言一致性**：同尺寸单元格逐格比对锚点/字号/分隔线 | `paths...` `--min-cells 2` `--json` |
-| `scripts/check_spacing.py` | **框间距审计**：相邻框净距分布 | `paths...` `--scale 12,24,32` `--tol 2` |
-| `scripts/check_connectors.py` | **连线端点贴合**：端点距方框边界，悬空即报并给吸附坐标 | `paths...` `--tol 1.5` `--min-len 60` |
-| `scripts/check_symbols.py` | 禁用符号/记法扫描（可自定义规则表） | `paths...` `--rules file.json` |
-| `scripts/audit_text.py` | 导出每个 text 的坐标/字号/锚点/字数 | `path` `--md out.md` |
+| `<kf-standard>/scripts/tokens.py` | **设计令牌唯一真源**：Wong 色板、成品 pt 字号档、线宽、间距（见 `<kf-standard>/references/design-tokens.md`） | 被各 spec `import` |
+| `<kf-standard>/scripts/layout_flow.py` | **首选（图）**：从内容生成"行 × 栏"式图，自带生成前断言与生成后回读 | `cases.py --out 图.svg [--apply] [--report]` |
+| `<kf-standard>/scripts/gv_figure.py` | 遗留/备选：声明式 Graphviz 出图 + 中文 DP 断行（需装 `dot`） | `spec.py --out 图.svg --fit 11.2x6.3 [--png]` |
+| `<kf-standard>/scripts/_wrap_dp.py` | 中文断行器（DP：标点不入行首 / 行宽均衡 / 末行不过短） | 被 `gv_figure.py`、`layout_flow.py` 调用 |
+| `<kf-standard>/scripts/render_svg.py` | 无头浏览器渲染 SVG → PNG，支持裁切放大与指定画布 | `--png out.png` `--crop "x y w h"` `--scale 2` `--size 1600x900` |
+| `<kf-standard>/scripts/svg_to_pdf.py` | SVG → PDF（Edge 打印；供外部碰撞/字号审计读取真实几何） | `svg --out out.pdf [--engine cairo]` |
+| `<kf-standard>/scripts/check_overlap.py` | 文字包围盒 vs 线段/折线/矩形边框，报越界与压线 | `paths...` `--pad 12` `--json` |
+| `<kf-standard>/scripts/check_consistency.py` | **视觉语言一致性**：同尺寸单元格逐格比对锚点/字号/分隔线 | `paths...` `--min-cells 2` `--json` |
+| `<kf-standard>/scripts/check_spacing.py` | **框间距审计**：相邻框净距分布 | `paths...` `--scale 12,24,32` `--tol 2` |
+| `<kf-standard>/scripts/check_connectors.py` | **连线端点贴合**：端点距方框边界，悬空即报并给吸附坐标 | `paths...` `--tol 1.5` `--min-len 60` |
+| `<kf-standard>/scripts/check_symbols.py` | 禁用符号/记法扫描（可自定义规则表） | `paths...` `--rules file.json` |
+| `<kf-standard>/scripts/audit_text.py` | 导出每个 text 的坐标/字号/锚点/字数 | `path` `--md out.md` |
 | `scripts/update_pptx_images.py` | **换图**：把 pptx 内嵌图片换成新图，版式逐字节不动 | `pptx --list`｜`--map "条目=新图" --apply` |
 | `scripts/fit_pptx_frames.py` | 按图片真实比例重排图片框（消除拉伸） | `pptx --list`｜`--apply [--margin 0.4]` |
 | `scripts/formula_png.py` | **公式**：LaTeX → 裁白边 PNG（默认透明）+ `sizes.json` | `formulas.json --out dir [--dpi 400] [--no-alpha]` |
@@ -77,7 +77,7 @@ python scripts/check_symbols.py out/route.svg
 脚本只做机械判定，**结论一律以"命中 0 + 目视通过"共同成立为准**。
 
 > MATLAB 数据图不走本 skill 的脚本：统一格式与 600 dpi 导出用共享库 `matlab-project-utils` 的
-> `run_visualization`、`export_fig_paper`；产物规则见 `references/matlab-figures.md`。
+> `run_visualization`、`export_fig_paper`；产物规则见 `<kf-standard>/references/matlab-figures.md`。
 
 > **从内容生成图（`layout_flow.py`）**：手改坐标改不动的图用它。把文案写进一份
 > `cases.py`（`ROWS` 列表 + 版面常量），脚本负责：按字数断行 → 由行数反推框高 →

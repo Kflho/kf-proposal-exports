@@ -212,7 +212,7 @@ Markdown 标题；按 R1–R9 报「依赖上下文 / 方位词 / 口语标签 /
 
 官话与公文腔也按情景判断：情景是公文、申报材料时，行业词与固定表述可以保留；情景是论文、研究报告时，按报告语体改写。判断标准是用词与情景一致，不按 AI 词表处理，也不写入 `banned.json`。
 
-文体（技术文档、研究报告、论证材料）怎么选、各自对应哪份国家标准，见 `kf-personal-service` 的 `references/writing.md`「文体」一节；本节只管情景差异与用词。
+文体（技术文档、研究报告、论证材料）怎么选、各自对应哪份国家标准，见 `kf-personal-service` 的 `<kf-service>/references/writing.md`「文体」一节；本节只管情景差异与用词。
 
 | 情景 | 语体 | 例子 |
 | --- | --- | --- |
@@ -359,7 +359,7 @@ Markdown 标题；按 R1–R9 报「依赖上下文 / 方位词 / 口语标签 /
 判据是维护成本：改一处论点，应当只需要动一份文件；如果改一个数字要同时改三份文件，说明同一信息写在了三个地方。
 
 **内容该放哪个文件**（README / 项目笔记 / AGENTS / dev / changelog / 报告 / skill references、
-项目笔记内部各节放什么）按 `kf-personal-service` 的 `references/writing.md` 执行，本文件不重复。
+项目笔记内部各节放什么）按 `kf-personal-service` 的 `<kf-service>/references/writing.md` 执行，本文件不重复。
 
 检查：`readability_check.py --root <项目> --docs` 的 R18 报跨文件的重复段落（同一段文字出现在两份文件里），
 剩下的靠人读；把每份文件的一句话职责抄成清单，两两比对，互相包含的合并或拆分。
