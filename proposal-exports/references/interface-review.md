@@ -19,6 +19,8 @@
 | `report.json` | 度量原始数据 |
 | `report.md` | 度量对比、问题单、未解决项、下一步 |
 
+产物检查：`python scripts/check_ui_review.py --project <项目>`；有 `dev/ui-review/<日期>/` 但缺 before/after 截图、`report.json` 或 `report.md` 时返回 1。没有审查目录时跳过，加 `--require` 则缺目录也失败。
+
 ## 3 执行步骤
 
 审查按以下八步执行：
