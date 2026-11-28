@@ -50,7 +50,7 @@
 
 - **三类申报图**：`<kf-standard>/assets/template.svg` 起手手改，或 `layout_flow.py` 从内容生成（16:9、可检查）；
 - **TeX 用户需要精确版式**：可用 TikZ（见文末补测），不作为默认，也不进 5 个 SVG 检查链；
-- **临时关系图**（≤15 节点、不要求像素级）：D2 `--layout elk --theme 0`，导出 SVG 后
+- **临时关系图**（≤15 节点、不要求像素级）：D2 `--layout elk --theme 0`，导出 SVG 后（人工：设计记录审查）
   `render_svg.py --size 1600x900` 缩放并跑检查；
 - **Graphviz**：保留脚本与文档，只用于改造存量 `.dot` 图，不再作为新图起点；
 - **Mermaid**：只用于 README/文档里的流程草图，不进页片；
@@ -170,7 +170,7 @@ mmdc -i route_mermaid.mmd -o route_mermaid.png --size 1600x900 -p puppeteer.json
 
 ### 失败判据（更新）
 
-- 模板图如果节点超过 15 个、连线交叉明显，改用 TikZ 或拆图，不要硬套模板；
+- 模板图如果节点超过 15 个、连线交叉明显，改用 TikZ 或拆图，不要硬套模板；（人工：设计记录审查）
 - TikZ 如果改一次文案要动 10 处以上坐标，退回模板；
 - D2/Mermaid 输出如果进页片，先看缩放后最小字号；小于 9pt 就不进交付；
 - 任何引擎出图后都要目视；脚本只做机械检查。

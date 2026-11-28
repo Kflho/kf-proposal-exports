@@ -31,7 +31,7 @@ python scripts/deck_gate.py out/deck.pptx --strict --require-notes
 | L7 字体族 | 全册 ≤2 条非等宽族 | REVIEW |
 | L8 主导 | 最大字号 ≥ 次大 × 1.6 | REVIEW |
 
-**判读**：FAIL 必修；REVIEW 逐条写理由（模板决定的、刻意留白的都行）；最后人工三项必须逐页看过：
+**判读**：FAIL 必修；REVIEW 逐条写理由（模板决定的、刻意留白的都行）；最后人工三项必须逐页看过：（人工：页片评审检查单）
 
 - [ ] 图注贴在图上、来源可查
 - [ ] 每个数字都能在正文/方案里找到出处
@@ -39,7 +39,7 @@ python scripts/deck_gate.py out/deck.pptx --strict --require-notes
 
 报告默认落在 deck 旁边的 `<deck>_critique.md`，随交付物一起留痕；不写这份文件等于没做审美评估。
 
-REVIEW 的理由用 `--note` 写进报告；重跑闸门时报告里的「复核理由」段会被保留，不会被覆盖：
+REVIEW 的理由用 `--note` 写进报告；重新执行闸门时报告里的「复核理由」段会被保留，不会被覆盖：
 
 ```bash
 python scripts/deck_critique.py out/deck.pptx --md out/deck_critique.md \

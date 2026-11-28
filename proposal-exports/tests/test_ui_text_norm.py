@@ -28,5 +28,6 @@ def test_section_states_both_categories_and_silence_rule() -> None:
 
 def test_skill_md_points_to_the_section() -> None:
     text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
-    assert "面向用户的界面文字" in text, "SKILL.md 没写界面文字规范"
+    assert "产品界面" in text, "SKILL.md 没写产品界面规范"
+    assert "interface-review.md" in text, "SKILL.md 没指向界面审查流程"
     assert "text-quality.md" in text, "SKILL.md 的指路链接变了"

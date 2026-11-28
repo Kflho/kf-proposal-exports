@@ -3,6 +3,30 @@
   "note": "每次人工复查发现的通用表达问题记在这里；官话与行业词按语体判断，不进本表。入表前先在 banned.json 对应分类和 tests/test_text_consistency_rules.py 里登记。",
   "entries": [
     {
+      "phrase": "在当今[^。，\\n]{0,20}(背景|时代|社会)下",
+      "category": "ai_filler",
+      "severity": "warning",
+      "source": "AI 写作特征调研（2026-11-28）：技术文档的起跑式铺垫",
+      "replacement": "直接写事实、条件与结果",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "值得(注意|一提)的是",
+      "category": "ai_filler",
+      "severity": "warning",
+      "source": "AI 写作特征调研（2026-11-28）：空泛过渡；学术与公文语体可保留",
+      "replacement": "技术文档删掉过渡，直接写结论",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "立一套规则",
+      "category": "ai_patterns",
+      "severity": "warning",
+      "source": "会话复查（2026-11-28）：不当动宾搭配",
+      "replacement": "制定一套规则 / 新增一条规则",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
       "phrase": "写成了什么",
       "category": "words",
       "severity": "error",

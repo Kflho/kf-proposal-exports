@@ -8,7 +8,7 @@
 | 契约 | 做法 | 检查 |
 | --- | --- | --- |
 | 内容与版式分离 | 每页文案集中在「内容区」或 `deck-content.json`；版式函数不写具体句子 | 改文案只动一处 |
-| 页数断言 | `if (pres.slides.length !== N) throw new Error(...)` | 删/加页必须先改断言 |
+| 页数断言 | `if (pres.slides.length !== N) throw new Error(...)` | 删/加页必须先改断言 |（人工：生成器操作检查单）
 | 页码由代码算 | `${n} / ${total}`，不手写 | `deck_check` 不把它当正文 |
 | 令牌常量化 | 字体、字号、颜色走常量（`TITLE_FONT` / `T` / 配色常量） | `deck_check --scale` 过 |
 | 幂等 | 同一输入重跑，`deck_spec.py --compare` 为 0 差异 | 回灌后的验收 |
@@ -42,7 +42,7 @@ python scripts/deck_spec.py out/deck_v2.pptx --out out/deck_v2.spec.json --asset
 
 | 差异 | 含义 | 处理 |
 | --- | --- | --- |
-| `added` / `removed` | 内容或形状增删（文字变了也会显示成一对增删） | 必须回灌：文字进内容区，形状进版式函数 |
+| `added` / `removed` | 内容或形状增删（文字变了也会显示成一对增删） | 必须回灌：文字进内容区，形状进版式函数 |（人工：生成器操作检查单）
 | `moved` | 位置/尺寸变了 | 回灌坐标；若只是手工微调，登记「下次生成会丢」 |
 | `notes` | 口播备注改了 | 回内容区 |
 | `page-count` | 页数变了 | 先改页数断言与页码，再补内容 |
@@ -54,7 +54,7 @@ python scripts/deck_spec.py out/deck_v2.pptx --out out/deck_v2.spec.json --asset
 
 - PowerPoint 的 SmartArt、原生图表、内嵌视频只能识别到形状级别，回灌要人工；
 - 图片按资产名比较，同名不同内容不报差异（要严格时按哈希另存新名再比）；
-- 生成器改完必须重跑 `deck_gate.py` + 预览：`deck_spec` 只比结构，不比"这页说不说得通"。
+- 生成器改完必须重跑 `deck_gate.py` + 预览：`deck_spec` 只比结构，不比"这页说不说得通"。（人工：生成器操作检查单）
 
 ## 反例
 

@@ -8,7 +8,9 @@ patterns in **user-facing** text:
 
 - README.md, SKILL.md and references/*.md;
 - Chinese string literals in runtime scripts (CLI help, errors, output);
-- the shared word list `assets/text/banned.json` (words / colloquial /
+- Python comments, and TypeScript/JavaScript comments and Chinese strings
+  (plugin UI text, commands, errors);
+- the shared word list `assets/text/banned.json` (words / colloquial / register /
   ai_patterns / patterns), also read by `text_check.py`;
 - with --exports: report text plus figure links, alt text, captions, figure
   numbering and orphan images under bin/exports.
@@ -30,6 +32,7 @@ import argparse
 import ast
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -69,8 +72,13 @@ BANNED_PATH = Path(__file__).resolve().parents[1] / 'assets' / 'text' / 'banned.
 
 def load_banned_rules(
     path: Path | None = None,
+    register: str = 'technical',
 ) -> tuple[list[tuple[str, str, str, str, str]], dict[str, list[str]]]:
-    """读取共享词表；与 text_check.py 用同一份文件，避免两套规则漂移。"""
+    """读取共享词表；与 text_check.py 用同一份文件，避免两套规则漂移。
+
+    `ai_patterns` 是跨语体都要改的 AI 痕迹；`ai_patterns_by_register[register]`
+    是只在某一语体里算填充的句式（技术文档默认启用）。
+    """
     target = path or BANNED_PATH
     try:
         data = json.loads(target.read_text(encoding='utf-8-sig'))
@@ -87,12 +95,34 @@ def load_banned_rules(
     for word in data.get('colloquial') or []:
         rules.append(('BANNED-COLLOQUIAL', '口语/行话', re.escape(str(word)), 'warning',
                       '换成学术书面语；词表见 assets/text/banned.json'))
+    for pattern in data.get('register') or []:
+        rules.append(('REGISTER', '工程口语动词', str(pattern), 'warning',
+                      '换成书面语动作：执行、使用、提交、复制、移入、拆分'))
     for pattern in data.get('ai_patterns') or []:
         rules.append(('BANNED-AI', '空泛/翻译腔句式', str(pattern), 'warning',
                       '补条件、对象和结果；词表见 assets/text/banned.json'))
-    for pattern in data.get('patterns') or []:
-        rules.append(('BANNED-PATTERN', '套话开头', str(pattern), 'error',
-                      '删掉铺垫，直接从事实开始；词表见 assets/text/banned.json'))
+    profile = (data.get('register_profiles') or {}).get(register, {})
+    if profile.get('officialese') in ('warn', 'error'):
+        for word in data.get('officialese') or []:
+            rules.append(('BANNED-OFFICIALESE', '官话/宣传词', re.escape(str(word)),
+                          profile['officialese'], '换成日常书面语'))
+    if profile.get('boilerplate') in ('warn', 'error'):
+        for pattern in (data.get('boilerplate') or data.get('patterns') or []):
+            rules.append(('BANNED-BOILERPLATE', '套话', str(pattern),
+                          profile['boilerplate'], '删掉铺垫，直接从事实开始'))
+    if profile.get('ai_filler') in ('warn', 'error'):
+        fillers = data.get('ai_filler') or (data.get('ai_patterns_by_register') or {}).get(register, [])
+        for pattern in fillers:
+            rules.append(('BANNED-AI', '空泛/翻译腔句式（语体）', str(pattern),
+                          profile['ai_filler'], '补条件、对象和结果；换语体时用 --register 切换规则'))
+    if not profile:
+        # 旧配置没有 register_profiles：保持原行为
+        for pattern in data.get('patterns') or []:
+            rules.append(('BANNED-PATTERN', '套话开头', str(pattern), 'error',
+                          '删掉铺垫，直接从事实开始；词表见 assets/text/banned.json'))
+        for pattern in (data.get('ai_patterns_by_register') or {}).get(register, []):
+            rules.append(('BANNED-AI', f'空泛/翻译腔句式（{register}）', str(pattern), 'warning',
+                          '补条件、对象和结果；换语体时用 --register 切换规则'))
     return rules, allow
 
 
@@ -109,6 +139,9 @@ EXEMPT_FILES = {'references/text-review.md', 'references/text-quality.md'}
 MARKDOWN = {'.md', '.mdx'}
 EXPORT_TEXT = {'.md', '.mdx', '.txt', '.html', '.htm'}
 PYTHON = {'.py'}
+# 代码里的注释与中文字符串同样是交付文字：Obsidian 插件、脚本的界面提示都在这里
+CODE = {'.ts', '.tsx', '.js', '.mjs', '.cjs'}
+CODE_SELF = {'text_review.py', 'text_consistency.py', 'text_check.py', 'readability_check.py'}
 
 
 def strip_quotes(text: str) -> str:
@@ -203,7 +236,7 @@ def _python_strings(root: Path) -> list[tuple[Path, int, str]]:
     for path in sorted(root.rglob('*.py')):
         if (any(_skip_part(part) for part in _relative_parts(path, root))
                 or _skipped(path, root, skips)
-                or path.name in {'text_review.py', 'text_consistency.py', 'text_check.py'}):
+                or path.name in CODE_SELF):
             continue
         try:
             tree = ast.parse(path.read_text(encoding='utf-8-sig',
@@ -215,6 +248,68 @@ def _python_strings(root: Path) -> list[tuple[Path, int, str]]:
                 if re.search(r'[\u4e00-\u9fff]', node.value):
                     strings.append((path, node.lineno, node.value))
     return strings
+
+
+def _python_comments(root: Path) -> list[tuple[Path, int, str]]:
+    """Python 的整行注释：docstring 已由字符串扫描覆盖，这里补注释。"""
+    comments = []
+    skips = project_skip(root)
+    for path in sorted(root.rglob('*.py')):
+        if (any(_skip_part(part) for part in _relative_parts(path, root))
+                or _skipped(path, root, skips)
+                or path.name in CODE_SELF):
+            continue
+        try:
+            lines = path.read_text(encoding='utf-8-sig', errors='replace').splitlines()
+        except OSError:
+            continue
+        for index, line in enumerate(lines, 1):
+            stripped = line.lstrip()
+            if stripped.startswith('#') and re.search(r'[\u4e00-\u9fff]', stripped):
+                comments.append((path, index, stripped[1:]))
+    return comments
+
+
+TS_TOKEN = re.compile(
+    r'/\*.*?\*/'          # 块注释
+    r'|//[^\n]*'          # 行注释
+    r'|`(?:\\.|[^`\\])*`'  # 模板字符串
+    r"|'(?:\\.|[^'\\\n])*'"
+    r'|"(?:\\.|[^"\\\n])*"',
+    re.S,
+)
+
+
+def _ts_units(root: Path) -> list[tuple[Path, int, str]]:
+    """TypeScript/JavaScript 的注释与字符串：只收含中文的片段。
+
+    界面提示、命令名、报错都在字符串里；注释按「开发文字」同一套词表查。
+    """
+    units = []
+    skips = project_skip(root)
+    for path in sorted(root.rglob('*')):
+        if path.suffix.lower() not in CODE:
+            continue
+        if any(_skip_part(part) for part in _relative_parts(path, root)):
+            continue
+        if _skipped(path, root, skips):
+            continue
+        try:
+            text = path.read_text(encoding='utf-8-sig', errors='replace')
+        except OSError:
+            continue
+        for match in TS_TOKEN.finditer(text):
+            fragment = match.group(0)
+            if not re.search(r'[\u4e00-\u9fff]', fragment):
+                continue
+            line = text[:match.start()].count('\n') + 1
+            units.append((path, line, fragment))
+    return units
+
+
+def _code_units(root: Path) -> list[tuple[Path, int, str]]:
+    """代码文字的入口：Python 注释 + TS/JS 注释与字符串。"""
+    return [*_python_comments(root), *_ts_units(root)]
 
 
 IMAGE_SUFFIXES = {'.png', '.jpg', '.jpeg', '.svg', '.pdf', '.emf'}
@@ -291,8 +386,34 @@ def _scan_export_artifacts(exports: Path, root: Path) -> list[dict]:
     return findings
 
 
-def scan(root: Path, include_exports: bool = False) -> list[dict]:
+def commit_text(root: Path) -> str:
+    """最近一次提交的说明；不在 Git 仓库里时返回空串。"""
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(root), "log", "-1", "--pretty=%B"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+            timeout=15,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    return proc.stdout.strip() if proc.returncode == 0 else ""
+
+
+def commit_findings(text: str) -> list[dict]:
+    """提交说明的检查结果：已经提交，按 warning 报，不阻塞交付。"""
+    findings = _scan_text(text, "git:HEAD", 0) if text else []
+    for item in findings:
+        item["severity"] = "warning"
+    return findings
+
+
+def scan(root: Path, include_exports: bool = False,
+         include_commit: bool = False, register: str = 'technical') -> list[dict]:
+    global BANNED_RULES
+    BANNED_RULES, _ = load_banned_rules(register=register)
     findings = []
+    if include_commit:
+        findings.extend(commit_findings(commit_text(root)))
     if include_exports:
         for exports in exports_dirs(root):
             for path in _text_files(exports, EXPORT_TEXT):
@@ -317,6 +438,10 @@ def scan(root: Path, include_exports: bool = False) -> list[dict]:
     for path, line, text in _python_strings(root):
         rel = path.relative_to(root).as_posix()
         findings.extend(_scan_text(text, rel, line - 1))
+    # 代码注释与界面字符串：注释看「开发文字」，字符串看「用户交互文字」，同一套词表
+    for path, line, text in _code_units(root):
+        rel = path.relative_to(root).as_posix()
+        findings.extend(_scan_text(text, rel, line - 1))
     deduped, seen = [], set()
     for item in findings:
         key = (item['file'], item['line'], item['rule'], item['text'])
@@ -334,8 +459,13 @@ def main(argv=None) -> int:
     parser.add_argument('--warnings', action='store_true', help='同时打印 warning（默认只打印 error）')
     parser.add_argument('--exports', action='store_true',
                         help='scan bin/exports text + report image/caption/number/orphan checks')
+    parser.add_argument('--commit', action='store_true',
+                        help='同时检查最近一次提交说明（按 warning 报）')
+    parser.add_argument('--register', default='technical',
+                        choices=['technical', 'academic', 'official', 'marketing'],
+                        help='语体：technical（默认）/ academic / official / marketing')
     args = parser.parse_args(argv)
-    findings = scan(Path(args.root), args.exports)
+    findings = scan(Path(args.root), args.exports, args.commit, args.register)
     errors = [item for item in findings if item['severity'] == 'error']
     if args.json:
         print(json.dumps({'humanizer': HUMANIZER, 'findings': findings,

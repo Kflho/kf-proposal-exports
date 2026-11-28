@@ -44,10 +44,38 @@ NEGATION_SAMPLES = [
     "定位经历了一个变化过程。",
 ]
 
+# 工程口语动词：同一动作有书面语说法时按词表报 warning
+REGISTER_SAMPLES = [
+    "截图走 CDP 接口，不截桌面。",
+    "把结果进 git 提交。",
+    "改完跑一次检查。",
+    "把路径拷过去。",
+    "把配置填进设置里。",
+]
 
-def scan_text(tmp_path: Path, text: str) -> list[dict]:
+# 普通动词与名词：不按工程口语误报
+REGISTER_FALSE_POSITIVES = [
+    "走进房间，沿着走廊推进。",
+    "搬运设备需要登记。",
+    "补充说明写在附录。",
+]
+
+# 省略主语的压缩句：补上谁做什么
+COMPRESSED_SAMPLES = [
+    "度量只做六类。",
+    "流程只做三步。",
+]
+
+# 不当动宾搭配：动词与宾语按常见说法组合
+COLLOCATION_SAMPLES = [
+    "我们立一套规则来约束导出。",
+    "先立一套规范再动手。",
+]
+
+
+def scan_text(tmp_path: Path, text: str, register: str = "technical") -> list[dict]:
     (tmp_path / "doc.md").write_text(f"# 测试\n\n{text}\n", encoding="utf-8")
-    return text_consistency.scan(tmp_path)
+    return text_consistency.scan(tmp_path, register=register)
 
 
 def test_new_phrases_are_in_shared_list() -> None:
@@ -71,13 +99,71 @@ def test_negation_samples_are_warnings(tmp_path: Path) -> None:
                    if item["rule"] == "BANNED-AI"), (sample, findings)
 
 
-def test_official_jargon_is_not_ai_flavor(tmp_path: Path) -> None:
-    """官话是语体问题：赋能、闭环、里程碑、综上所述不在 AI 词表里。"""
+def test_official_jargon_is_register_scoped(tmp_path: Path) -> None:
+    """官话不是 AI 味：技术文档按官话报，公文语体不报。"""
+    technical = scan_text(tmp_path, "本方案赋能产业链，形成闭环，具有里程碑意义。")
+    assert any(item["rule"] == "BANNED-OFFICIALESE" for item in technical), technical
+    official = scan_text(tmp_path, "本方案赋能产业链，形成闭环，具有里程碑意义。", "official")
+    assert official == []
+
+
+def test_boilerplate_is_register_scoped(tmp_path: Path) -> None:
+    technical = scan_text(tmp_path, "随着技术的发展，导出流程已经稳定。")
+    assert any(item["rule"] == "BANNED-BOILERPLATE" for item in technical), technical
+    official = scan_text(tmp_path, "随着技术的发展，导出流程已经稳定。", "official")
+    assert official == []
+
+
+def test_technical_filler_is_reported(tmp_path: Path) -> None:
+    findings = scan_text(tmp_path, "综上所述，这项改动值得注意。")
+    assert any(item["rule"] == "BANNED-AI" for item in findings), findings
+
+
+def test_academic_register_allows_transitional_phrases(tmp_path: Path) -> None:
     findings = scan_text(
         tmp_path,
-        "本方案赋能产业链，形成闭环，具有里程碑意义，综上所述。",
+        "综上所述，值得注意的是，在一定程度上，这一结论仍受样本限制。",
+        "academic",
     )
-    assert findings == []
+    assert not [item for item in findings if item["rule"] == "BANNED-AI"], findings
+
+
+def test_universal_rule_applies_in_every_register(tmp_path: Path) -> None:
+    for register in ("technical", "academic", "official", "marketing"):
+        findings = scan_text(tmp_path, "我们先立一套规则。", register)
+        assert any(item["rule"] == "BANNED-AI" for item in findings), (register, findings)
+
+
+def test_register_switch_does_not_leak(tmp_path: Path) -> None:
+    assert scan_text(tmp_path, "综上所述。", "technical")
+    assert scan_text(tmp_path, "综上所述。", "academic") == []
+    assert scan_text(tmp_path, "综上所述。", "technical")
+
+
+def test_register_samples_are_warnings(tmp_path: Path) -> None:
+    for sample in REGISTER_SAMPLES:
+        findings = scan_text(tmp_path, sample)
+        hits = [item for item in findings if item["rule"] == "REGISTER"]
+        assert hits, (sample, findings)
+        assert all(item["severity"] == "warning" for item in hits), (sample, hits)
+
+
+def test_register_false_positives_are_not_reported(tmp_path: Path) -> None:
+    for sample in REGISTER_FALSE_POSITIVES:
+        findings = scan_text(tmp_path, sample)
+        assert not [item for item in findings if item["rule"] == "REGISTER"], (sample, findings)
+
+
+def test_compressed_subjectless_sentences_are_warnings(tmp_path: Path) -> None:
+    for sample in COMPRESSED_SAMPLES:
+        findings = scan_text(tmp_path, sample)
+        assert any(item["rule"] == "BANNED-AI" for item in findings), (sample, findings)
+
+
+def test_improper_collocations_are_warnings(tmp_path: Path) -> None:
+    for sample in COLLOCATION_SAMPLES:
+        findings = scan_text(tmp_path, sample)
+        assert any(item["rule"] == "BANNED-AI" for item in findings), (sample, findings)
 
 
 def test_clean_text_is_not_flagged(tmp_path: Path) -> None:
@@ -93,5 +179,5 @@ def test_review_log_entries_are_effective(tmp_path: Path) -> None:
             findings = scan_text(tmp_path, sample)
             assert any(item["rule"] == "BANNED-AI" for item in findings), entry
             continue
-        assert category in {"words", "colloquial", "patterns"}, entry
+        assert category in {"words", "colloquial", "patterns", "ai_filler", "officialese", "boilerplate"}, entry
         assert entry["phrase"] in BANNED.get(category, []), entry

@@ -19,6 +19,7 @@ CANONICAL = {
 MEMO = re.compile(r"20\d\d-\d\d-\d\d")
 FENCE = re.compile(r"```.*?```", re.S)
 INLINE_CODE = re.compile(r"`[^`]*`")
+URL = re.compile(r"https?://[^\s)>\]]+")
 
 
 def body(path: Path) -> str:
@@ -26,8 +27,9 @@ def body(path: Path) -> str:
 
 
 def prose(path: Path) -> str:
-    """去掉代码块与行内代码：命令、路径、示例不参与用词检查。"""
-    return INLINE_CODE.sub("", FENCE.sub("", body(path)))
+    """去掉代码块、行内代码与 URL：命令、路径、网址不参与用词检查。"""
+    text = INLINE_CODE.sub("", FENCE.sub("", body(path)))
+    return URL.sub("", text)
 
 
 def lines_without_fence(path: Path):

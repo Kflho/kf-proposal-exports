@@ -34,7 +34,7 @@ python scripts/check_spacing.py out/route.svg
 python scripts/check_symbols.py out/route.svg
 ```
 
-两条流程最后都必须**自己看一眼**渲染结果（PNG/预览图）。脚本只做机械检查，
+两条流程最后都必须**自己看一眼**渲染结果（PNG/预览图）。脚本只做机械检查，（人工：快速开始步骤核对）
 看不出"这段话在图上说不通""这一页到底想说什么"。
 
 ## 输出格式（交付物）
@@ -74,7 +74,7 @@ python scripts/check_symbols.py out/route.svg
 | `scripts/text_consistency.py` | **一致性检查**：文档术语/标题层级/相对链接；`--exports` 加报告图片链接、alt、图注、图号、孤立图 | `--root . [--exports] [--json]` |
 | `scripts/render_pptx_png.py` | **页片预览**：PowerPoint COM 逐页导出 PNG（替代 LibreOffice） | `deck.pptx --out preview [--width 1600]` |
 
-脚本只做机械判定，**结论一律以"命中 0 + 目视通过"共同成立为准**。
+脚本只做机械判定，**结论一律以"命中 0 + 目视通过"共同成立为准**。（人工：快速开始步骤核对）
 
 > MATLAB 数据图不走本 skill 的脚本：统一格式与 600 dpi 导出用共享库 `matlab-project-utils` 的
 > `run_visualization`、`export_fig_paper`；产物规则见 `<kf-standard>/references/matlab-figures.md`。
@@ -84,9 +84,9 @@ python scripts/check_symbols.py out/route.svg
 > 按基线网格放文字 → 四行间距 → 三列对齐 → 连线（x=列心，y 贯通行间空隙）→ 白底。
 > 三道关：**生成前断言**（超宽 / 行首标点 / 框越界 / 竖排标签超条）、
 > **生成后回读**（连线竖直、x=列心、y 贴合上下框、白底覆盖、无 `foreignObject`）。
-> 改文案只改 `cases.py` 重跑，不要再手改 SVG 坐标。规则要点：
+> 改文案只改 `cases.py` 重跑，不要再手改 SVG 坐标。规则要点：（人工：快速开始步骤核对）
 > - 行型三选：`full` 通栏整段｜`cols` 三列（带栏标题）｜`seg` 通栏分三段、各居中于列心
-> - 段落写成**一整段**（不要在句号处拆成多个字符串，否则会各自断行、长短不齐）
+> - 段落写成**一整段**（不要在句号处拆成多个字符串，否则会各自断行、长短不齐）（人工：快速开始步骤核对）
 > - 格内要"一条一行"时在文案里写 `\n`（硬换行优先于 DP 断行）
 > - 左侧**大标题**用 `MAIN_TITLE`（漏了整幅会显得缺一块）
 > - 断行器 `_wrap_dp.py` 是动态规划：代价 = 标点孤行 1000 + 行宽不满平方×0.002 + 末行过短 400
@@ -99,4 +99,4 @@ python scripts/check_symbols.py out/route.svg
 
 > **评审要改图时，转"原生对象"而不是换图**：调用 `svg-native-pptx` 的 `powerpoint_native.py`
 > 把 SVG 转成原生形状 + 原生文本框的 PPTX（PowerPoint 出实际预览对照）；装了 Illustrator 才可走 `.ai`。
-> 路径与命令见 `references/external-calls.md`；注意事项：文本别放全角空格 U+3000（会拆成逐字框）、输出目录必须不存在。
+> 路径与命令见 `references/external-calls.md`；注意事项：文本别放全角空格 U+3000（会拆成逐字框）、输出目录必须不存在。（人工：快速开始步骤核对）

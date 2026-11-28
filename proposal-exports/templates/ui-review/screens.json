@@ -1,0 +1,54 @@
+[
+	{
+		"name": "export",
+		"target": "app://obsidian.md",
+		"open": "app.commands.executeCommandById('locally-save:export-bundle')",
+		"select": ".modal",
+		"pad": 16
+	},
+	{
+		"name": "apply",
+		"target": "app://obsidian.md",
+		"open": "app.commands.executeCommandById('locally-save:apply-bundle')",
+		"select": ".modal",
+		"pad": 16
+	},
+	{
+		"name": "manage",
+		"target": "app://obsidian.md",
+		"open": "app.commands.executeCommandById('locally-save:manage-bundles')",
+		"select": ".modal",
+		"pad": 16
+	},
+	{
+		"name": "log",
+		"target": "app://obsidian.md",
+		"open": "app.commands.executeCommandById('locally-save:bundle-log')",
+		"select": ".modal",
+		"pad": 16
+	},
+	{
+		"name": "status",
+		"target": "app://obsidian.md",
+		"open": "app.commands.executeCommandById('locally-save:sync-status')",
+		"select": ".modal",
+		"pad": 16
+	},
+	{
+		"name": "settings-home",
+		"target": "设置",
+		"setup": "app.setting.open(); app.setting.openTabById('locally-save')",
+		"prepare": "(() => { const item = [...document.querySelectorAll('.vertical-tab-nav-item')].find(el => !el.closest('.setting-search-results') && el.textContent.trim() === 'Locally Save'); item?.click(); return !!item; })()",
+		"select": ".vertical-tab-content",
+		"pad": 0,
+		"close": "true"
+	},
+	{
+		"name": "settings-sync",
+		"target": "设置",
+		"prepare": "(() => { const item = [...document.querySelectorAll('.vertical-tab-nav-item')].find(el => !el.closest('.setting-search-results') && el.textContent.trim() === 'Locally Save'); item?.click(); const page = [...document.querySelectorAll('.setting-item.mod-navigable')].find(el => el.querySelector('.setting-item-name')?.textContent.trim() === '同步包'); page?.click(); return !!page; })()",
+		"select": ".vertical-tab-content",
+		"pad": 0,
+		"close": "true"
+	}
+]

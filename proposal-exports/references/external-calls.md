@@ -23,7 +23,7 @@ python "$USERPROFILE/.dsh/skills/nature-figure/scripts/audit_svg_schematic.py" �
     --max-width-mm 339 --min-pt 6 --max-pt 34      # 16:9 画布用这组参数
 ```
 
-判读：`FIX BEFORE DELIVERY`（exit 1）必须改；`REVIEW REQUIRED` 逐条目视写理由；
+判读：`FIX BEFORE DELIVERY`（exit 1）必须改；`REVIEW REQUIRED` 逐条目视写理由；（人工：外部调用清单核对）
 `NOT AUDITABLE`（exit 2）不算通过。
 
 ## 3 原生 PPT / AI（评审要改字时才用）
@@ -44,7 +44,7 @@ python "$USERPROFILE/.dsh/tools/svg-native-pptx/illustrator_native.py" \
 注意事项：
 
 - 文本里有**全角空格 U+3000** → 会被拆成逐字文本框（改用普通空格或拆成两个 `<text>`）；
-- 输出目录**必须不存在**，否则报 `WinError 183`；
+- 输出目录**必须不存在**，否则报 `WinError 183`；（人工：外部调用清单核对）
 - PowerPoint 换行与浏览器不同，SVG 里不压线的段落，进 PPT 后可能变成两行——以实际预览为准。
 
 第三方工具装在命令里的 `svg-native-pptx/` 目录（MIT，未修改，来源见该目录的 `SOURCE.md`），

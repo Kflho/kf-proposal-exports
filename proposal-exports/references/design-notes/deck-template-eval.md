@@ -38,7 +38,7 @@
 
 ## 本轮修掉的真问题
 
-**中文字体名必须用中文族名。** 页片 run 里写 `a:ea="SimHei"` / `"SimSun"`，在这台机器的 Office
+**中文字体名必须用中文族名。** 页片 run 里写 `a:ea="SimHei"` / `"SimSun"`，在这台机器的 Office（人工：设计记录审查）
 里不解析，PowerPoint 静默回退到宋体——标题黑体等于没有，层级只剩字号差。同一条渲染实测：
 `黑体` / `宋体` 生效，`SimHei` / `SimSun` 全部回退。已把 `deck_fonts.py` 默认、`deck_gate`
 的角色检查、模板主题字体全部改成中文族名，并回归了 `test_fonts`。

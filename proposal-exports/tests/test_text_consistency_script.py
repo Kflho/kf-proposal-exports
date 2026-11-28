@@ -124,7 +124,7 @@ def test_project_skip_is_honored(tmp_path: Path) -> None:
     (folder / "a.md").write_text("随着时代的发展，问题自然会解决。\n", encoding="utf-8")
     assert MOD.scan(tmp_path) == []
     (tmp_path / "README.md").write_text("随着时代的发展，问题自然会解决。\n", encoding="utf-8")
-    assert any(item["rule"] == "BANNED-PATTERN" for item in MOD.scan(tmp_path))
+    assert any(item["rule"] == "BANNED-BOILERPLATE" for item in MOD.scan(tmp_path))
 
 
 def test_venv_variant_dir_is_skipped(tmp_path: Path) -> None:

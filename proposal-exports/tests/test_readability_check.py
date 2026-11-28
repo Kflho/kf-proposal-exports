@@ -51,6 +51,24 @@ def test_nominal_chain_is_reported(tmp_path: Path) -> None:
     assert any(item["rule"] == "R4" for item in findings)
 
 
+def test_vague_question_pronoun_is_reported(tmp_path: Path) -> None:
+    write(tmp_path, "src/ui.ts", "new Notice('预览这次会导出什么');\n")
+    findings, _ = scan(tmp_path)
+    assert any(item["rule"] == "R19" for item in findings)
+
+
+def test_incomplete_causative_is_reported(tmp_path: Path) -> None:
+    write(tmp_path, "src/ui.ts", "new Notice('让其他电脑与本电脑一致');\n")
+    findings, _ = scan(tmp_path)
+    assert any(item["rule"] == "R20" for item in findings)
+
+
+def test_repeated_object_is_reported(tmp_path: Path) -> None:
+    write(tmp_path, "src/ui.ts", "new Notice('给现在的完整备份导出一份完整备份');\n")
+    findings, _ = scan(tmp_path)
+    assert any(item["rule"] == "R21" for item in findings)
+
+
 def test_test_case_names_are_scanned(tmp_path: Path) -> None:
     tests = tmp_path / "tests"
     write(tests, "a.test.ts", "check('它要送到的那份指纹', 1);\n")

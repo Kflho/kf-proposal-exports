@@ -8,7 +8,7 @@
 - 渲染需要一个无头浏览器（脚本自动探测，按顺序）：
   - `msedge`（Windows 默认路径 `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`）
   - `chrome` / `chromium` / `google-chrome`
-- 若都没有：改用任何浏览器手动截图，或 `cairosvg`/`rsvg-convert`/`inkscape`（非必须）。
+- 若都没有：改用任何浏览器手动截图，或 `cairosvg`/`rsvg-convert`/`inkscape`（非必须）。（人工：验收流程核对）
 
 ## 1. 四步自检
 
@@ -83,9 +83,9 @@ python scripts/render_svg.py 图1.svg --png out/zoom.png --crop "300 540 600 60"
 碰撞 / 字号 / 画布三项不在本 skill 里重写，**调用 `nature-figure`**；命令见
 `references/external-calls.md` §2。判读：
 
-- `FIX BEFORE DELIVERY`（exit 1）→ 必须改，不得交付；
+- `FIX BEFORE DELIVERY`（exit 1）→ 必须改，不得交付；（人工：验收流程核对）
 - `REVIEW REQUIRED` → 逐条目视，把理由写进自检记录；
-- `NOT AUDITABLE`（exit 2）→ **不得当成通过**（依赖缺失 / 无文字 / 无法解析）。
+- `NOT AUDITABLE`（exit 2）→ **不得当成通过**（依赖缺失 / 无文字 / 无法解析）。（人工：验收流程核对）
 
 `check_overlap.py` 只是源码级预检（快、能立即提示），交付以渲染后的 `PASS` 为准。
 
@@ -93,13 +93,13 @@ python scripts/render_svg.py 图1.svg --png out/zoom.png --crop "300 540 600 60"
 
 1. 整图看一眼：层次是否清楚、主角是否突出、有没有明显空洞或拥挤。
 2. 对照 `audit_text.py` 的清单，逐条读一遍文字（**读，不是看**）：措辞、术语、指标写法。
-3. 对以下位置**必须**裁切放大：浮动标签、两行及以上小字、指标通栏、与箭头/边框接近的文字。
+3. 对以下位置**必须**裁切放大：浮动标签、两行及以上小字、指标通栏、与箭头/边框接近的文字。（人工：验收流程核对）
 4. 换一个查看器再看一遍（浏览器 + 图片查看器）：某些查看器不认 `tspan dy` 或字体缺失，
    问题只在特定环境暴露。
 
 ## 5. 与正文的一致性核对（图改完后必做）
 
-> **这套目视方法对数据图同样适用**：`paper-experiment` 的"出图后必须看图"可用同一手法——
+> **这套目视方法对数据图同样适用**：`paper-experiment` 的"出图后必须看图"可用同一手法——（人工：验收流程核对）
 > 可疑区域裁切放大（PNG 用任意看图器或图像库放大），并换一个查看器复核。
 > 区别只在于数据图没有 SVG 可查几何，越框/超宽要靠出图脚本的告警（如 `run_visualization` 的
 > 标题超宽告警）；MATLAB 图的产物规则见 `<kf-standard>/references/matlab-figures.md`。

@@ -51,16 +51,25 @@ class Report:
         return not self.errors
 
 
-def load_rules(path: str | Path | None = None) -> dict:
-    """读取词表；路径默认是 skill 的 assets/text/banned.json。"""
+def load_rules(path: str | Path | None = None, register: str = "official") -> dict:
+    """读取词表；语体配置与 text_consistency.py 共用同一份 banned.json。
+
+    页片默认按 official：套话与官话放行，通用 AI 痕迹仍检查。
+    """
     target = Path(path) if path else RULES_PATH
     data = json.loads(target.read_text(encoding="utf-8-sig"))
+    profile = (data.get("register_profiles") or {}).get(register, {})
+    boilerplate = (data.get("boilerplate") or data.get("patterns") or []) \
+        if profile.get("boilerplate") in ("warn", "error") else []
+    filler = (data.get("ai_filler") or []) \
+        if profile.get("ai_filler") in ("warn", "error") else []
     return {
         "words": list(data.get("words") or []),
         "allow_context": dict(data.get("allow_context") or {}),
-        "patterns": [re.compile(p) for p in (data.get("patterns") or [])],
+        "patterns": [re.compile(p) for p in boilerplate],
         "colloquial": list(data.get("colloquial") or []),
-        "ai_patterns": [re.compile(p) for p in (data.get("ai_patterns") or [])],
+        "register": [re.compile(p) for p in (data.get("register") or [])],
+        "ai_patterns": [re.compile(p) for p in (data.get("ai_patterns") or []) + filler],
         "verdict_markers": list(data.get("verdict_markers") or []),
     }
 
@@ -226,6 +235,10 @@ def check_pages(pages, rules=None, max_title=16, max_sentence=60, max_bullets=5,
             if slang:
                 add("warning", "colloquial",
                     f"标题口语表述「{slang}」：换规范表述（掉点→可用率下降、补不回→无法恢复）")
+            register = _pattern_hit(title, rules["register"])
+            if register:
+                add("warning", "register",
+                    f"标题工程口语「{register[1]}」：换书面语动作（执行、使用、提交、复制）")
 
             norm = _norm(title)
             topic = False
@@ -253,6 +266,10 @@ def check_pages(pages, rules=None, max_title=16, max_sentence=60, max_bullets=5,
             slang = _colloquial_hit(text, rules)
             if slang:
                 add("warning", "colloquial", f"{where}口语表述「{slang}」：换规范表述")
+            register = _pattern_hit(text, rules["register"])
+            if register:
+                add("warning", "register",
+                    f"{where}工程口语「{register[1]}」：换书面语动作")
             pattern = _pattern_hit(text, rules["patterns"])
             if pattern:
                 add("error", "banned-phrase", f"{where}套话开头「{pattern[1][:20]}」：{text[:24]}")
@@ -303,6 +320,9 @@ def main(argv=None) -> int:
     parser.add_argument("path", help=".pptx 或 .md")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--rules", default=str(RULES_PATH), help="词表 JSON")
+    parser.add_argument("--register", default="official",
+                        choices=["technical", "academic", "official", "marketing"],
+                        help="语体：页片默认 official")
     parser.add_argument("--max-title", type=int, default=16,
                         help="页标题上限（汉字数，默认 16：一句结论、一行；超了拆页）")
     parser.add_argument("--max-sentence", type=int, default=60)
@@ -312,7 +332,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     try:
-        rules = load_rules(args.rules)
+        rules = load_rules(args.rules, args.register)
         report = check_file(args.path, rules=rules, max_title=args.max_title,
                             max_sentence=args.max_sentence, max_bullets=args.max_bullets,
                             max_bullet=args.max_bullet, max_notes=args.max_notes)

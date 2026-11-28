@@ -63,6 +63,14 @@ def test_academic_register_passes(tmp_path):
     assert not [i for i in report.warnings if i.code == "colloquial"]
 
 
+def test_engineering_colloquial_is_warning(tmp_path):
+    path = write_md(tmp_path, "## 截图使用 CDP 接口按元素裁切\n\n改完跑一次检查。\n")
+    report = text_check.check_file(path)
+    hits = [i for i in report.warnings if i.code == "register"]
+    assert hits, report.warnings
+    assert any("跑一次" in item.message for item in hits)
+
+
 def _deck_with(tmp_path, bullets, notes=""):
     prs = Presentation()
     prs.slide_width = Inches(13.333)
