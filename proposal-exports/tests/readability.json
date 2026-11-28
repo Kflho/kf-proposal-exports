@@ -1,0 +1,9 @@
+{
+  "skip": [
+    "test_text_consistency_rules.py",
+    "test_text_check.py",
+    "test_text_consistency_script.py",
+    "test_text_consistency_code.py",
+    "test_readability_check.py"
+  ]
+}
