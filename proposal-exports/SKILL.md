@@ -25,7 +25,7 @@ metadata:
 | --- | --- | --- |
 | **配图** | 自包含 SVG（可导入 PPT/WPS 再编辑），或 PNG | `<kf-standard>/references/figure-types.md`（规范）+ `<kf-standard>/scripts/` 的 5 个 SVG 检查脚本（工具） |
 | **页片（PPT）** | 可编辑 `.pptx` + 每页口播备注 + 预览 PNG | `references/ppt-deck.md` + `deck_gate.py`（字体/几何/文字/外部审计）、`deck_fonts.py`、`render_pptx_png.py` |
-| **文字**（所有写出来的文字） | 页计划、标题序列、正文、代码与界面文字 | 规范：`<kf-standard>/references/writing.md`；脚本：`text_check.py`、`text_consistency.py`、`ui_text_check.py` |
+| **文字**（所有写出来的文字） | 页计划、标题序列、正文、代码与界面文字 | 规范：`<kf-standard>/references/writing.md`；入口：`<kf-standard>/scripts/check_text.py`；页片专用检查：`text_check.py` |
 | **产品界面**（弹窗 / 设置页 / 状态栏 / 通知） | 结构、状态区、操作区、空态与错误态、界面文案 | 结构：`references/interface.md`；流程：`references/interface-review.md`；语体与用词：`<kf-standard>/references/writing.md`；截图：`templates/ui-review/` |
 | **MATLAB 数据图产物** | PNG（论文/报告图），中英双语路径 | `<kf-standard>/references/matlab-figures.md` + `<kf-standard>/assets/matlab/export_figure.m` + 共享库 `matlab-project-utils` |
 
@@ -90,7 +90,7 @@ metadata:
 | --- | --- |
 | 配图 | 工具随规范在 kf-standard：`<kf-standard>/scripts/check_overlap.py`、`check_symbols.py`、`check_connectors.py`、`check_consistency.py`、`check_spacing.py`、`render_svg.py`、`audit_text.py`、`svg_to_pdf.py` |
 | 页片 | `scripts/formula_png.py`、`scripts/deck_check.py`、`scripts/text_check.py`、`scripts/deck_fonts.py`、`scripts/deck_gate.py`、`scripts/deck_spec.py`、`scripts/deck_template.py`、`scripts/deck_critique.py`、`scripts/render_pptx_png.py`、`scripts/update_pptx_images.py`、`scripts/fit_pptx_frames.py` |
-| 文本 | `scripts/text_consistency.py`（文档 + 代码注释/中文字符串）、`scripts/readability_check.py`、`scripts/ui_text_check.py`（界面术语与语体）、`scripts/note_dedup.py` |
+| 文本 | 总入口在 `<kf-standard>/scripts/check_text.py`；本行是实现脚本，供维护与页片专用检查：`scripts/text_consistency.py`、`scripts/readability_check.py`、`scripts/ui_text_check.py`、`scripts/note_dedup.py` |
 | 界面 | `templates/ui-review/capture_ui.py`（逐屏截图与度量）、`ui_audit.js`（六类指标）；截图底层调 `kf-personal-service/scripts/ui/cdp.py`；桌面窗口用同目录的 `clicker.py shot` |
 
 ## 外部能力调用
