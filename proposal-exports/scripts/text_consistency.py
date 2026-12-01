@@ -446,10 +446,11 @@ def scan(root: Path, include_exports: bool = False,
     for path, line, text in _python_strings(root):
         rel = path.relative_to(root).as_posix()
         findings.extend(_scan_text(text, rel, line - 1))
-    # 代码注释与界面字符串：注释看「开发文字」，字符串看「用户交互文字」，同一套词表
+    # 代码注释与界面字符串：注释看「开发文字」，字符串看「用户交互文字」，同一套词表。
+    # 注释里也会带行内代码，先过 strip_code 换成占位符，动词接代码标识符才配得上。
     for path, line, text in _code_units(root):
         rel = path.relative_to(root).as_posix()
-        findings.extend(_scan_text(text, rel, line - 1))
+        findings.extend(_scan_text(strip_code(text), rel, line - 1))
     deduped, seen = [], set()
     for item in findings:
         key = (item['file'], item['line'], item['rule'], item['text'])
