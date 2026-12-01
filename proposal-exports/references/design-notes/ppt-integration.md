@@ -60,7 +60,7 @@ deck.pptx      --render_pptx_png.py--> preview/*.png（目视）
 
 ## 变量
 
-- 自变量：是否启用透明公式、是否跑 `deck_check`、文本框宽度/字号；
+- 自变量：是否启用透明公式、是否执行 `deck_check`、文本框宽度/字号；
 - 因变量：`deck_check` 的 error/warning 数、目视缺陷数、pytest 结果；
 - 控制：同一份页片（`assets/deck/gen_deck.js` 生成，`pytest` 的端到端用例即回归样本）。
 

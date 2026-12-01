@@ -17,7 +17,7 @@ metadata:
 
 # Proposal Exports — 中文申报材料：配图 + 页片 + MATLAB 图产物 + 产品界面
 
-流程：结构与文案先定，画完自检，交付目视。跨机协作与开发流程走 `kf-personal-development` 的 `<kf-dev>/references/skill-dev.md`。产品界面按「截图基线 → 度量 → 修改 → 复检」走，规则见 [interface](references/interface.md) 与 [interface-review](references/interface-review.md)。
+流程：结构与文案先定，画完自检，交付目视。跨机协作与开发流程按 `kf-personal-development` 的 `<kf-dev>/references/skill-dev.md`。产品界面按「截图基线 → 度量 → 修改 → 复检」走，规则见 [interface](references/interface.md) 与 [interface-review](references/interface-review.md)。
 
 ## 交付物
 
@@ -39,12 +39,12 @@ metadata:
 | **选择性** | `references/`：画图取 `<kf-standard>/references/figure-types.md`；页片取 [ppt-deck](references/ppt-deck.md)；文字取 [text-quality](references/text-quality.md)/[text-norms](references/text-norms.md)；界面取 [interface](references/interface.md)/[interface-review](references/interface-review.md)；外部能力取 [external-deck](references/external-deck.md)；生成器取 [deck-generator](references/deck-generator.md)；模板取 [deck-template](references/deck-template.md)；审美取 [deck-critique](references/deck-critique.md)；目视取 [verification](references/verification.md)；MATLAB 取 `<kf-standard>/references/matlab-figures.md` | 流程走到那一步 |
 | **交付前一次** | `deck_gate.py`（字体 → 静态 → 文字 → 审美 → 外部审计）+ 预览 PNG | 闸门调用 |
 
-> 图片排版调整：先调版式，再调文案；版式定了跑 `<kf-standard>/scripts/check_overlap.py` / `check_symbols.py`，最后目视。
+> 图片排版调整：先调版式，再调文案；版式定了执行 `<kf-standard>/scripts/check_overlap.py` / `check_symbols.py`，最后目视。
 > 画布、设计语言、引擎选型见 `<kf-standard>/references/figure-engine.md`。
 
 ## 审美
 
-定令牌前抽三个方向并记录（`design-notes/deck-aesthetics.md`）；交付前跑 `deck_critique.py` 出 `*_critique.md`（闸门含该步）。规则见 [deck-critique.md](references/deck-critique.md)。
+定令牌前抽三个方向并记录（`design-notes/deck-aesthetics.md`）；交付前执行 `deck_critique.py` 生成 `*_critique.md`（闸门含该步）。规则见 [deck-critique.md](references/deck-critique.md)。
 
 产品界面的审美评审调外部 taste-skill 的 `skills/taste-skill/references/app-screens.md`（23 个真实界面的测量与检查表），本仓只写何时调用、取哪一节，不复制条文；观测与闸门见 [interface-review](references/interface-review.md)。
 
@@ -61,8 +61,8 @@ metadata:
 | 步 | 做什么 | 产出 | 卡点 |
 | --- | --- | --- | --- |
 | 1 页计划 | 每页一句结论作标题；列证据（图/公式/表）与口播 | `deck-plan.md` | 标题写话题 = 返工 |
-| 2 定令牌 | 选浅/深色、字号、边距；拷 `assets/deck/gen_deck.js` | `gen_deck.js` 常量段 | 一页一个样 |
-| 3 备素材 | 公式走 `formula_png.py`；图走 kf-standard 的配图流程；表用原生表格 | PNG + `sizes.json` | 公式白底、图被拉伸 |
+| 2 定令牌 | 选浅/深色、字号、边距；复制 `assets/deck/gen_deck.js` | `gen_deck.js` 常量段 | 一页一个样 |
+| 3 备素材 | 公式使用 `formula_png.py`；图按 kf-standard 的配图流程生成；表用原生表格 | PNG + `sizes.json` | 公式白底、图被拉伸 |
 | 4 生成 | `node gen_deck.js` | `.pptx` + 每页 notes | 中文标点孤行、下标写成 `u_r` |
 | 5 自检 | `deck_gate.py`（字体 → 静态 → 文字 → **审美评估** → 外部审计）→ `render_pptx_png.py` → 逐页目视 | 报告 + `*_critique.md` + 预览 PNG | 闸门 0 error、critique 无 FAIL |
 
@@ -75,7 +75,7 @@ metadata:
 | 1 定结构 | 明确这张图回答什么问题（谁支撑谁、先后、谁负责），画出格子再写文字 | 结构说明（版式草图 + 每格写什么） | 结构没定就调字号 = 返工 |
 | 2 定文案 | 每格文字先写成纯文本，逐条核对术语、称谓、指标写法 | 文案清单 | 文案进 SVG 后再改，坐标要跟着动 |
 | 3 画 | 用 `<kf-standard>/assets/template.svg` 起手；只改文案与坐标 | SVG 文件 | 一处改字号，全列跟着改 |
-| 4 机器自检 | 跑 `<kf-standard>/scripts/` 的 render_svg、check_overlap、check_spacing、check_symbols、audit_text | 自检记录 | 必须完成；缺一项按未交付处理 |
+| 4 机器自检 | 执行 `<kf-standard>/scripts/` 的 render_svg、check_overlap、check_spacing、check_symbols、audit_text | 自检记录 | 必须完成；缺一项按未交付处理 |
 | 5 目视验收 | 看渲染图；可疑区域裁切放大再看 | 目视结论 | 按 7px 净距检查 |
 
 图给他人（导师/总体组/评审）看时，第 1 步先把结构发出去确认。

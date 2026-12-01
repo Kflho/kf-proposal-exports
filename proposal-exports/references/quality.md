@@ -14,7 +14,7 @@
 | 图上自己给指标加"最优/保证" | 验收时被追问依据 | 只写可达成的措辞，限定条件写全 |
 | 直接改导师示例的措辞 | 与上级口径脱节，返工 | 示例原样，差异进对照表 |
 | 称谓各写各的（课题/子课题/研究内容） | 评审看不懂层级，甚至自相矛盾 | 全文一套称谓，先定后用 |
-| 同类元素锚点混用（表头居中、条目左对齐） | 一眼看出"乱"，但几何自检全绿 | 先定设计系统表（§6），画完跑 `check_consistency.py` |
+| 同类元素锚点混用（表头居中、条目左对齐） | 一眼看出"乱"，但几何自检全绿 | 先定设计系统表（§6），画完执行 `check_consistency.py` |
 | 连线直角与斜线混用 / 并列项画箭头 | 视觉语言不统一；把并列讲成流程 | 见规则 13 与 `figure-types.md` §5 |
 
 ## Quality Standards（交付前逐条打勾）
@@ -35,7 +35,7 @@
 
 **MATLAB 数据图交付前**：
 
-- [ ] 走 `run_visualization`，无 `[run_visualization] 标题超宽` 告警
+- [ ] 使用 `run_visualization`，无 `[run_visualization] 标题超宽` 告警
 - [ ] PNG、≥300 dpi、双语路径（或单语一致），重跑前清旧图
 - [ ] 逐张目视；论文里的图按页渲染核对，插入 PPT/Word 不变形
 
@@ -76,8 +76,8 @@ MATLAB 数据图的实现由共享库 `matlab-project-utils`（`visualizations/r
 **下游**：图交付后，正文里的"如图 N 所示"、图号、图注由文档侧统一编号；
 若图随文提交，图的指标表述要与正文考核指标逐字对齐。
 
-与其他 skill 的分工：**数据图**→ 实现走 `paper-experiment` / `matlab-project-utils`，
-产物规范走 `<kf-standard>/references/matlab-figures.md`；
+与其他 skill 的分工：**数据图**→ 实现使用 `paper-experiment` / `matlab-project-utils`，
+产物规范按 `<kf-standard>/references/matlab-figures.md` 执行；
 **论文投稿插图**→ 期刊图表规范（caption/字号/分辨率/矢量图要求）；
 **页片的生成/编辑**→ 本 skill 的 `ppt-deck.md`（新生成）+ 官方 `pptx` skill（改已有 `.pptx`、OOXML、
 `add_slide`/`clean`/`validate`）；**文字规范**→ `references/text-quality.md`（标题 action title、禁用词、

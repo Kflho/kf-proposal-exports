@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-24",
+  "updated": "2026-12-01",
   "note": "每次人工复查发现的通用表达问题记在这里；官话与行业词按语体判断，不进本表。入表前先在 banned.json 对应分类和 tests/test_text_consistency_rules.py 里登记。",
   "entries": [
     {
@@ -133,6 +133,33 @@
       "source": "中国式现代化课程报告 4.2/4.3（2026-11-24）",
       "replacement": "先问这句是否服务于结论；必要的限制写清条件",
       "sample": "不能据此判断单个项目的债务压力。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "挤在",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 修「图文消息同一行」时的代码注释与用例名（2026-12）",
+      "replacement": "处在",
+      "sample": "图片与文字挤在同一行。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "拆行",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 修「图文消息同一行」时的代码注释与用例名（2026-12）",
+      "replacement": "分行",
+      "sample": "同一行的图文要拆行。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "说不上",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 修「图文消息同一行」时的代码注释与用例名（2026-12）",
+      "replacement": "不必",
+      "sample": "整行只有一张图时说不上分行。",
       "test": "tests/test_text_consistency_rules.py"
     }
   ]

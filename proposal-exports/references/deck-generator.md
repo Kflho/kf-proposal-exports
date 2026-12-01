@@ -54,7 +54,7 @@ python scripts/deck_spec.py out/deck_v2.pptx --out out/deck_v2.spec.json --asset
 
 - PowerPoint 的 SmartArt、原生图表、内嵌视频只能识别到形状级别，回灌要人工；
 - 图片按资产名比较，同名不同内容不报差异（要严格时按哈希另存新名再比）；
-- 生成器改完必须重跑 `deck_gate.py` + 预览：`deck_spec` 只比结构，不比"这页说不说得通"。（人工：生成器操作检查单）
+- 生成器改完必须重新执行 `deck_gate.py` + 预览：`deck_spec` 只比结构，不比"这页说不说得通"。（人工：生成器操作检查单）
 
 ## 反例
 

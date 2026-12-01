@@ -6,7 +6,7 @@
 
 ## 什么时候走这条流程
 
-> 有现成模板要套（学校/单位模板）：走 `deck_template.py`，见 `references/deck-template.md`。
+> 有现成模板要套（学校/单位模板）：使用 `deck_template.py`，见 `references/deck-template.md`。
 > 要反复改的册子（答辩/课程汇报）**先建生成器**：代码出片，人在 PowerPoint 里改完后用
 > `scripts/deck_spec.py --compare` 把差异回灌进生成器，见 `references/deck-generator.md`。
 
@@ -109,7 +109,7 @@ python scripts/render_pptx_png.py out/项目汇报.pptx --out out/preview
 | 要点像代码（`u_r`） | 下标写成纯文本 | 用 run + `subscript: true`；表格单元格同样支持 |
 | 标题下划色条 | 模板残留/AI 味 | 删掉，用留白或底色分区 |
 | 宽矩阵公式字太小 | A、B、C 塞一张图，按卡片宽度等比缩后不足 15pt | 拆成两三张图（A/B 并排、C 另起一行），各自给 `maxW` |
-| PowerPoint 打不开（COM 报 `could not open the file`，但 python-pptx 能读） | 生成器推了**空文本 run**（如无引导词条目写 `""` 再挂 bullet）；XML 合法但 PowerPoint 拒绝 | 别推空 run：把 bullet 挂到正文首个 run 上；生成后先跑 `render_pptx_png.py`，打不开会立刻暴露 |
+| PowerPoint 打不开（COM 报 `could not open the file`，但 python-pptx 能读） | 生成器推了**空文本 run**（如无引导词条目写 `""` 再挂 bullet）；XML 合法但 PowerPoint 拒绝 | 别推空 run：把 bullet 挂到正文首个 run 上；生成后先执行 `render_pptx_png.py`，打不开会立刻暴露 |
 | 改完忘了重新执行检查 | 只改一处 | 每次改内容都重新执行 `deck_check` + 预览 |
 
 ## 与官方 `pptx` skill 的分工

@@ -3,7 +3,7 @@
 > 本文件只写**何时调谁、给什么、拿回什么、回来查什么**；规则正文在上游，不复制。
 > 研究快照：`nature-paper2ppt`（镜像仓 `ypan50918-ops/Yuan1z0825-nature-skills`，sparse
 > `skills/nature-paper2ppt` + `skills/nature-shared`）、`academic-ppt`（`PHY041/claude-skill-academic-ppt`，
-> commit `43c2a0c`）。本机 git 走 `ssh://git@ssh.github.com:443`（https:443 不通）。
+> commit `43c2a0c`）。本机 git 使用 `ssh://git@ssh.github.com:443`（https:443 不通）。
 
 ## 1 选路
 
@@ -66,7 +66,7 @@ pip install python-pptx matplotlib seaborn pymupdf Pillow Pygments   # 可选：
 
 ## 4 官方 `pptx` skill（未装，只作回退说明）
 
-本机的 agent 工具目录（`.dsh`、`.claude`、`.codex`）都没有 `skills/pptx`，所以目前无法执行"跑 `validate.py`"。
+本机的 agent 工具目录（`.dsh`、`.claude`、`.codex`）都没有 `skills/pptx`，所以目前无法执行"执行 `validate.py`"。
 官方 `pptx` skill 的能力面（`html2pptx.js` 把 HTML 转原生 pptx；`thumbnail.py` / `inventory.py` / `rearrange.py` /
 `replace.py`；OOXML schema + `validate.py`）与本仓的分工：**结构性编辑与 schema 校验归它**，
 本仓只做换图与自检。装好后按 `add_slide.py` / `clean.py` / `validate.py` 的原命令调用；

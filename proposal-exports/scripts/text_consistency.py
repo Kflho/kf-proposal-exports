@@ -65,6 +65,11 @@ RULES = [
      r'[^。，；：！？、\n「」（）()"\'“”‘’*+−\-/|]{0,10}的'
      r'[^。，；：！？、\n「」（）()"\'“”‘’*+−\-/|]{0,10}的', 'warning',
      '拆句或删掉冗余的'),
+    # 行内代码在 strip_code 里换成 CODE_MARK：动词后面跟的是代码标识符时也要认出来。
+    # 不收「进」：推进 / 改进 / 搬进 后面接标识符时多是正常搭配，误报比漏报更费事。
+    ('REGISTER-CODE', '工程口语动词 + 代码标识符',
+     r'(?:走|跑|拷|弄|搞|攒|捞|塞|搬|砍|填)[^\S\n]*\x00', 'warning',
+     '换成书面动词：走 `X` → 使用 `X`，跑 `X` → 执行 `X`，塞进 `X` → 写入 `X`'),
 ]
 
 BANNED_PATH = Path(__file__).resolve().parents[1] / 'assets' / 'text' / 'banned.json'
@@ -151,12 +156,15 @@ def strip_quotes(text: str) -> str:
 
 FENCE = re.compile(r'```.*?```', re.S)
 INLINE_CODE = re.compile(r'`[^`\n]*`')
+# 行内代码的占位符：删掉之后 `走` 这类工程口语动词后面对不出宾语，规则就抓不到
+# “走 `plainContentOptions`”。留一个字符占位，动词加代码标识符的搭配才配对得上。
+CODE_MARK = '\x00'
 
 
 def strip_code(text: str) -> str:
     """去掉围栏代码块与行内代码：规则示例、命令、路径不是交付文字。"""
     text = FENCE.sub(lambda match: '\n' * match.group(0).count('\n'), text)
-    return INLINE_CODE.sub('', text)
+    return INLINE_CODE.sub(CODE_MARK, text)
 
 
 def _scan_text(text: str, file: str, line: int = 0) -> list[dict]:

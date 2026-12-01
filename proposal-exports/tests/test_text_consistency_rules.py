@@ -32,6 +32,10 @@ NEW_PHRASES = [
     ("新的尺度", "colloquial", "warning"),
     ("所获证据", "colloquial", "warning"),
     ("旁证意义", "colloquial", "warning"),
+    # 2026-12 obsidian-note-tidy 修 bug 时人工复查抓到的通用表达
+    ("挤在", "colloquial", "warning"),
+    ("拆行", "colloquial", "warning"),
+    ("说不上", "colloquial", "warning"),
 ]
 
 # 与结论无关的否定式旁白：只报 warning，必要的范围限制仍由人工判断
@@ -152,6 +156,20 @@ def test_register_false_positives_are_not_reported(tmp_path: Path) -> None:
     for sample in REGISTER_FALSE_POSITIVES:
         findings = scan_text(tmp_path, sample)
         assert not [item for item in findings if item["rule"] == "REGISTER"], (sample, findings)
+
+
+def test_register_with_code_identifier_is_warning(tmp_path: Path) -> None:
+    """行内代码在扫描前会被替换掉：动词后面跟代码标识符时仍要报出来。"""
+    findings = scan_text(tmp_path, "粘贴时走 `plainContentOptions` 这条设置。")
+    hits = [item for item in findings if item["rule"] == "REGISTER-CODE"]
+    assert hits, findings
+    assert all(item["severity"] == "warning" for item in hits), hits
+
+
+def test_register_with_code_identifier_keeps_plain_prose(tmp_path: Path) -> None:
+    findings = scan_text(tmp_path, "推进 `档案馆` 的数字化，改进 `检索` 流程。")
+    hits = [item for item in findings if item["rule"] == "REGISTER-CODE"]
+    assert not hits, findings
 
 
 def test_compressed_subjectless_sentences_are_warnings(tmp_path: Path) -> None:

@@ -38,7 +38,7 @@ python scripts/deck_template.py 模板.pptx --plan plan.json --out out/deck.pptx
 ]}
 ```
 
-- `layout`：版式名或序号；`title` 走 `slide.shapes.title`，`body` 接受 body/object/text 类占位符；
+- `layout`：版式名或序号；`title` 使用 `slide.shapes.title`，`body` 接受 body/object/text 类占位符；
 - `copy`：复制第 N 页（1 起）的形状，再按**原文匹配**替换文字、按图片序号换图；
 - 模板里的样例页会被清空，最终页序完全由 plan 决定；
 - 返回 0 表示全部解析；有未命中的占位符/文字/图片时返回 1 并逐条列出。
