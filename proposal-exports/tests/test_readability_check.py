@@ -128,6 +128,35 @@ def test_leading_reference_in_comment_is_reported(tmp_path: Path) -> None:
     assert any(item["rule"] == "R9" for item in findings)
 
 
+def test_rhetorical_question_in_comment_is_reported(tmp_path: Path) -> None:
+    # data note 语言风格规范 1.2：不要使用设问；注释里只报 warning
+    write(tmp_path, "src/a.ts", "// 怎么倒推：拿目标版本把点名的路径换回去。\n")
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": ""}, comments=True)
+    hit = next(item for item in findings if item["rule"] == "R25")
+    assert hit["where"] == "注释"
+    assert hit["severity"] == "warning"
+
+
+def test_rhetorical_question_in_notice_is_error(tmp_path: Path) -> None:
+    write(tmp_path, "src/a.ts", "new Notice('为什么失败：远程地址为空。');\n")
+    findings, _ = scan(tmp_path)
+    hit = next(item for item in findings if item["rule"] == "R25")
+    assert hit["severity"] == "error"
+
+
+def test_fake_contrast_is_reported(tmp_path: Path) -> None:
+    # data note 语言风格规范 1.3：不要用无意义的「不是…而是…」
+    write(tmp_path, "src/a.ts", "// 这样做的原因不是同步没跑，而是包的起点不对。\n")
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": ""}, comments=True)
+    assert any(item["rule"] == "R26" for item in findings)
+
+
+def test_plain_statement_is_not_reported(tmp_path: Path) -> None:
+    write(tmp_path, "src/a.ts", "// 倒推方法：拿目标版本把点名的路径换回去。\n")
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": ""}, comments=True)
+    assert not any(item["rule"] in {"R25", "R26"} for item in findings)
+
+
 def test_heading_repeated_by_first_paragraph(tmp_path: Path) -> None:
     write(tmp_path, "README.md", "## 完整备份是基准\n\n完整备份是基准，更新包不改变它。\n")
     findings, _ = scan(tmp_path)
