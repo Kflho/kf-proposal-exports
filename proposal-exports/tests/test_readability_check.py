@@ -368,3 +368,17 @@ def test_standard_recognition_words_are_not_reported(tmp_path: Path) -> None:
     write(tmp_path, "src/a.ts", "// 默认开启；确认认证成功；辨认出格式。\n")
     findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": ""}, comments=True)
     assert not any(item["rule"] == "R33" for item in findings)
+
+
+def test_ai_collect_verb_is_reported(tmp_path: Path) -> None:
+    # 实例：obsidian-note-tidy 的 src/tasks.ts 原句「外部图片收进仓库」
+    write(tmp_path, "src/a.ts", "// 本文件内的外部图片收进仓库，再整篇排版。\n")
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": ""}, comments=True)
+    assert any(item["rule"] == "R34" for item in findings)
+
+
+def test_standard_collect_words_are_not_reported(tmp_path: Path) -> None:
+    # 反例：回收站 / 收窄 / 收集 / 收到 是标准词
+    write(tmp_path, "src/a.ts", "// 移入回收站；收窄类型；收集字段；收到回执。\n")
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": ""}, comments=True)
+    assert not any(item["rule"] == "R34" for item in findings)

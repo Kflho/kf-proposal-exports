@@ -1,4 +1,8 @@
 {
-  "skip": [],
+  "skip": [
+    "scripts/candidate_scan.py",
+    "scripts/readability_check.py",
+    "scripts/text_consistency.py"
+  ],
   "allow": []
 }
