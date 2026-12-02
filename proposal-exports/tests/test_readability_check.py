@@ -328,3 +328,43 @@ def test_common_phrases_are_not_rhetoric(tmp_path: Path) -> None:
     write(tmp_path, "src/a.ts", "// 走进房间；这一次粘贴；文件不改变。\n")
     findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": ""}, comments=True)
     assert not any(item["rule"] in {"R12", "R13", "R29"} for item in findings)
+
+
+def test_real_rhetorical_question_is_reported(tmp_path: Path) -> None:
+    # 实例：obsidian-note-tidy 的 src/ui/image-menu.ts 原句
+    write(tmp_path, "src/a.ts", "// 这次右键点在哪？三种作用域各自判断：\n")
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": ""}, comments=True)
+    assert any(item["rule"] == "R25" for item in findings)
+
+
+def test_real_question_after_colon_is_reported(tmp_path: Path) -> None:
+    # 实例：obsidian-locally-save 的 src/bundle/apply.ts 原句
+    write(
+        tmp_path,
+        "src/a.ts",
+        "// **做完之后逐条核对**：计划里说要到位的东西真到位了吗？\n",
+    )
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": ""}, comments=True)
+    assert any(item["rule"] == "R32" for item in findings)
+
+
+def test_fixed_sentences_are_not_reported(tmp_path: Path) -> None:
+    # 反例：改写后的真实句子
+    write(tmp_path, "src/a.ts", "// 按右键位置判断作用域，三种情况分别处理：\n")
+    write(tmp_path, "src/b.ts", "// **做完之后逐条核对**：逐项确认计划要求到位的项目。\n")
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": ""}, comments=True)
+    assert not any(item["rule"] in {"R25", "R32"} for item in findings)
+
+
+def test_personified_recognition_is_reported(tmp_path: Path) -> None:
+    # 实例：obsidian-locally-save 的 src/bundle/export.ts 原句「按文件名的 copyId 认人」
+    write(tmp_path, "src/a.ts", "// 只看 X，按文件名的 copyId 认人。\n")
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": ""}, comments=True)
+    assert any(item["rule"] == "R33" for item in findings)
+
+
+def test_standard_recognition_words_are_not_reported(tmp_path: Path) -> None:
+    # 反例：认为 / 确认 / 默认 / 认证 / 辨认 是标准词
+    write(tmp_path, "src/a.ts", "// 默认开启；确认认证成功；辨认出格式。\n")
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": ""}, comments=True)
+    assert not any(item["rule"] == "R33" for item in findings)
