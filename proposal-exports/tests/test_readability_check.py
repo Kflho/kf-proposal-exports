@@ -382,3 +382,17 @@ def test_standard_collect_words_are_not_reported(tmp_path: Path) -> None:
     write(tmp_path, "src/a.ts", "// 移入回收站；收窄类型；收集字段；收到回执。\n")
     findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": ""}, comments=True)
     assert not any(item["rule"] == "R34" for item in findings)
+
+
+def test_verb_family_metaphors_are_reported(tmp_path: Path) -> None:
+    # 实例：obsidian-note-tidy 与 obsidian-locally-save 里实际出现过的写法
+    write(tmp_path, "src/a.ts", "// 用户内容走旁边的数据文件；写入时撞在一起；老号会一直挂着。\n")
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": ""}, comments=True)
+    assert any(item["rule"] == "R7" for item in findings)
+
+
+def test_standard_verb_uses_are_not_reported(tmp_path: Path) -> None:
+    # 反例：段落、回收站、哈希碰撞、挂载、保守处理都是标准用法
+    write(tmp_path, "src/a.ts", "// 段落重排；移入回收站；哈希碰撞；组件挂载；保守处理。\n")
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": ""}, comments=True)
+    assert not any(item["rule"] == "R7" for item in findings)
