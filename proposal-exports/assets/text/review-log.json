@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "note": "每次人工复查发现的通用表达问题记在这里；官话与行业词按语体判断，不进本表。入表前先在 banned.json 对应分类和 tests/test_text_consistency_rules.py 里登记。",
   "entries": [
     {
@@ -487,42 +487,6 @@
       "test": "tests/test_text_consistency_rules.py"
     },
     {
-      "phrase": "撞车",
-      "category": "colloquial",
-      "severity": "warning",
-      "source": "obsidian-locally-save 逐句审计（2026-12）",
-      "replacement": "冲突",
-      "sample": "这一句使用撞车。",
-      "test": "tests/test_text_consistency_rules.py"
-    },
-    {
-      "phrase": "吞掉",
-      "category": "colloquial",
-      "severity": "warning",
-      "source": "obsidian-locally-save 逐句审计（2026-12）",
-      "replacement": "合并掉",
-      "sample": "这一句使用吞掉。",
-      "test": "tests/test_text_consistency_rules.py"
-    },
-    {
-      "phrase": "淹掉",
-      "category": "colloquial",
-      "severity": "warning",
-      "source": "obsidian-locally-save 逐句审计（2026-12）",
-      "replacement": "掩盖",
-      "sample": "这一句使用淹掉。",
-      "test": "tests/test_text_consistency_rules.py"
-    },
-    {
-      "phrase": "顶掉",
-      "category": "colloquial",
-      "severity": "warning",
-      "source": "obsidian-locally-save 逐句审计（2026-12）",
-      "replacement": "覆盖",
-      "sample": "这一句使用顶掉。",
-      "test": "tests/test_text_consistency_rules.py"
-    },
-    {
       "phrase": "踩过",
       "category": "colloquial",
       "severity": "warning",
@@ -541,33 +505,6 @@
       "test": "tests/test_text_consistency_rules.py"
     },
     {
-      "phrase": "捞回",
-      "category": "colloquial",
-      "severity": "warning",
-      "source": "obsidian-locally-save 逐句审计（2026-12）",
-      "replacement": "恢复",
-      "sample": "这一句使用捞回。",
-      "test": "tests/test_text_consistency_rules.py"
-    },
-    {
-      "phrase": "铺库",
-      "category": "colloquial",
-      "severity": "warning",
-      "source": "obsidian-locally-save 逐句审计（2026-12）",
-      "replacement": "部署仓库",
-      "sample": "这一句使用铺库。",
-      "test": "tests/test_text_consistency_rules.py"
-    },
-    {
-      "phrase": "砍掉",
-      "category": "colloquial",
-      "severity": "warning",
-      "source": "obsidian-locally-save 逐句审计（2026-12）",
-      "replacement": "移除",
-      "sample": "这一句使用砍掉。",
-      "test": "tests/test_text_consistency_rules.py"
-    },
-    {
       "phrase": "搅坏",
       "category": "colloquial",
       "severity": "warning",
@@ -583,15 +520,6 @@
       "source": "obsidian-locally-save 逐句审计（2026-12）",
       "replacement": "插入回调",
       "sample": "这一句使用埋钩子。",
-      "test": "tests/test_text_consistency_rules.py"
-    },
-    {
-      "phrase": "往前走",
-      "category": "colloquial",
-      "severity": "warning",
-      "source": "obsidian-locally-save 逐句审计（2026-12）",
-      "replacement": "更新到更大的版本",
-      "sample": "这一句使用往前走。",
       "test": "tests/test_text_consistency_rules.py"
     }
   ]

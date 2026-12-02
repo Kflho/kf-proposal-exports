@@ -300,3 +300,31 @@ def test_vendored_dirs_are_skipped(tmp_path: Path) -> None:
     write(tmp_path, "site-packages/pkg/README.md", "# 包\n\n守 兜底\n")
     findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": "", "skip": []}, docs=True)
     assert findings == []
+
+
+def test_personified_state_is_reported(tmp_path: Path) -> None:
+    # 拟人化：状态「自己走」、包「被吞」这类写法由 R27 拦
+    write(tmp_path, "src/a.ts", "// 状态会自己往前走，等一下再读。\n")
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": ""}, comments=True)
+    assert any(item["rule"] == "R27" for item in findings)
+
+
+def test_rhetoric_in_serious_text_is_reported(tmp_path: Path) -> None:
+    # 严肃语体不用修辞：明喻与夸张由 R28 拦
+    write(tmp_path, "src/a.ts", "new Notice('这一步简直是黑箱，瞬间就完成了。');\n")
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": ""})
+    assert any(item["rule"] == "R28" for item in findings)
+
+
+def test_new_metaphor_combination_is_reported(tmp_path: Path) -> None:
+    # 词表追不上的新组合（摘出 / 顶穿）由 R29 拦
+    write(tmp_path, "src/a.ts", "// 把旧登记摘出来，再把新名字顶穿。\n")
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": ""}, comments=True)
+    assert any(item["rule"] == "R29" for item in findings)
+
+
+def test_common_phrases_are_not_rhetoric(tmp_path: Path) -> None:
+    # 反例：走进房间、这一次粘贴、文件不改变都不该报
+    write(tmp_path, "src/a.ts", "// 走进房间；这一次粘贴；文件不改变。\n")
+    findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": ""}, comments=True)
+    assert not any(item["rule"] in {"R12", "R13", "R29"} for item in findings)
