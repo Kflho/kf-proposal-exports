@@ -36,6 +36,23 @@ NEW_PHRASES = [
     ("挤在", "colloquial", "warning"),
     ("拆行", "colloquial", "warning"),
     ("说不上", "colloquial", "warning"),
+    # 2026-12 obsidian-note-tidy 整理粘贴自动修复说明时人工复查抓到的通用表达
+    ("收拾", "colloquial", "warning"),
+    ("观望", "colloquial", "warning"),
+    ("抢走", "colloquial", "warning"),
+    ("剥掉", "colloquial", "warning"),
+    ("只认", "colloquial", "warning"),
+    ("认不出", "colloquial", "warning"),
+    ("看一眼", "colloquial", "warning"),
+    ("贴出来", "colloquial", "warning"),
+    ("贴得进去", "colloquial", "warning"),
+    ("毛病", "colloquial", "warning"),
+    ("撞名", "colloquial", "warning"),
+    ("总寿命", "colloquial", "warning"),
+    ("各认各的", "colloquial", "warning"),
+    ("留一笔", "colloquial", "warning"),
+    ("名字不撞", "colloquial", "warning"),
+    ("孤儿", "colloquial", "warning"),
 ]
 
 # 与结论无关的否定式旁白：只报 warning，必要的范围限制仍由人工判断

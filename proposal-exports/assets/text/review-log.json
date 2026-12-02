@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "note": "每次人工复查发现的通用表达问题记在这里；官话与行业词按语体判断，不进本表。入表前先在 banned.json 对应分类和 tests/test_text_consistency_rules.py 里登记。",
   "entries": [
     {
@@ -160,6 +160,159 @@
       "source": "obsidian-note-tidy 修「图文消息同一行」时的代码注释与用例名（2026-12）",
       "replacement": "不必",
       "sample": "整行只有一张图时说不上分行。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "收拾",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 整理粘贴自动修复说明时人工复查（2026-12）",
+      "replacement": "处理",
+      "sample": "刚粘进来的那一段由它收拾。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "观望",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 整理粘贴自动修复说明时人工复查（2026-12）",
+      "replacement": "等待",
+      "sample": "粘贴后观望几秒再决定。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "抢走",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 整理粘贴自动修复说明时人工复查（2026-12）",
+      "replacement": "接管",
+      "sample": "这次粘贴被别的插件抢走了。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "剥掉",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 整理粘贴自动修复说明时人工复查（2026-12）",
+      "replacement": "去掉",
+      "sample": "排版前先把那一层缩进剥掉。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "认不出",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 整理粘贴自动修复说明时人工复查（2026-12）",
+      "replacement": "识别不出",
+      "sample": "认不出聊天记录时只对齐缩进。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "只认",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 整理粘贴自动修复说明时人工复查（2026-12）",
+      "replacement": "只处理",
+      "sample": "只认笔记里的嵌入图片。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "看一眼",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 整理粘贴自动修复说明时人工复查（2026-12）",
+      "replacement": "检查一次",
+      "sample": "菜单显示时看一眼它。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "贴出来",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 整理粘贴自动修复说明时人工复查（2026-12）",
+      "replacement": "粘贴后",
+      "sample": "在微信里贴出来只剩一张图。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "贴得进去",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 整理粘贴自动修复说明时人工复查（2026-12）",
+      "replacement": "可以粘贴",
+      "sample": "这些程序贴得进去。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "毛病",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 整理粘贴自动修复说明时人工复查（2026-12）",
+      "replacement": "问题",
+      "sample": "复制图片就是这个毛病。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "撞名",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 整理粘贴自动修复说明时人工复查（2026-12）",
+      "replacement": "重名",
+      "sample": "同一秒算出来的名字撞在一起。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "总寿命",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 整理粘贴自动修复说明时人工复查（2026-12）",
+      "replacement": "总时长上限",
+      "sample": "这一笔的总寿命上限是 20 秒。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "各认各的",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 整理粘贴自动修复说明时人工复查（2026-12）",
+      "replacement": "人工改写",
+      "sample": "三件事各认各的开关。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "留一笔",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 整理粘贴自动修复说明时人工复查（2026-12）",
+      "replacement": "人工改写",
+      "sample": "为什么单独留一笔。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "名字不撞",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 整理粘贴自动修复说明时人工复查（2026-12）",
+      "replacement": "人工改写",
+      "sample": "名字不撞、同时转成目标格式。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "孤儿",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 整理粘贴自动修复说明时人工复查（2026-12）",
+      "replacement": "人工改写",
+      "sample": "文件留在库里就是孤儿附件。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "粘了东西",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 整理粘贴自动修复说明时人工复查（2026-12）",
+      "replacement": "人工改写",
+      "sample": "记下刚往这篇笔记里粘了东西。",
       "test": "tests/test_text_consistency_rules.py"
     }
   ]
