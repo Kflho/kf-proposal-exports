@@ -53,6 +53,26 @@ NEW_PHRASES = [
     ("留一笔", "colloquial", "warning"),
     ("名字不撞", "colloquial", "warning"),
     ("孤儿", "colloquial", "warning"),
+    # 2026-12 补记：路径比喻、拟人动作与填充词
+    ("那条路", "colloquial", "warning"),
+    ("这条路", "colloquial", "warning"),
+    ("拦掉", "colloquial", "warning"),
+    ("摘掉", "colloquial", "warning"),
+    ("攒下", "colloquial", "warning"),
+    ("在用它", "colloquial", "warning"),
+    ("一样东西", "colloquial", "warning"),
+    ("抠", "colloquial", "warning"),
+    ("掰", "colloquial", "warning"),
+    ("半截", "colloquial", "warning"),
+    ("背锅", "colloquial", "warning"),
+    ("甩锅", "colloquial", "warning"),
+    ("说白了", "colloquial", "warning"),
+    ("基本上", "colloquial", "warning"),
+    ("其实", "colloquial", "warning"),
+    ("压过", "colloquial", "warning"),
+    ("样子", "colloquial", "warning"),
+    ("在那里跑", "colloquial", "warning"),
+    ("跑在", "colloquial", "warning"),
 ]
 
 # 与结论无关的否定式旁白：只报 warning，必要的范围限制仍由人工判断

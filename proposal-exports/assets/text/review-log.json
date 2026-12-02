@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "note": "每次人工复查发现的通用表达问题记在这里；官话与行业词按语体判断，不进本表。入表前先在 banned.json 对应分类和 tests/test_text_consistency_rules.py 里登记。",
   "entries": [
     {
@@ -313,6 +313,285 @@
       "source": "obsidian-note-tidy 整理粘贴自动修复说明时人工复查（2026-12）",
       "replacement": "人工改写",
       "sample": "记下刚往这篇笔记里粘了东西。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "那条路",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 与 obsidian-locally-save 第二批文字复查（2026-12）",
+      "replacement": "那种方式",
+      "sample": "纯图片仍然走文件列表那条路。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "拦掉",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 与 obsidian-locally-save 第二批文字复查（2026-12）",
+      "replacement": "拦截",
+      "sample": "这些子资源会被安全策略拦掉。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "摘掉",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 与 obsidian-locally-save 第二批文字复查（2026-12）",
+      "replacement": "移除",
+      "sample": "把旧登记摘掉，再登记到新名字下。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "攒下",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 与 obsidian-locally-save 第二批文字复查（2026-12）",
+      "replacement": "累积",
+      "sample": "仓库里早年攒下的 png。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "在用它",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 与 obsidian-locally-save 第二批文字复查（2026-12）",
+      "replacement": "引用它",
+      "sample": "只有本笔记在用它。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "一样东西",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 与 obsidian-locally-save 第二批文字复查（2026-12）",
+      "replacement": "一项内容",
+      "sample": "一次只能 set 一样东西。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "抠",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 与 obsidian-locally-save 第二批文字复查（2026-12）",
+      "replacement": "提取",
+      "sample": "从一块 HTML 里抠出一条楼层。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "掰",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 与 obsidian-locally-save 第二批文字复查（2026-12）",
+      "replacement": "改成",
+      "sample": "不能硬掰成一级标题。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "半截",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 与 obsidian-locally-save 第二批文字复查（2026-12）",
+      "replacement": "一半",
+      "sample": "只能删掉前半截。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "背锅",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 与 obsidian-locally-save 第二批文字复查（2026-12）",
+      "replacement": "承担责任",
+      "sample": "这口锅会被算到插件头上。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "说白了",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 与 obsidian-locally-save 第二批文字复查（2026-12）",
+      "replacement": "也就是",
+      "sample": "说白了就是没生效。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "其实",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 与 obsidian-locally-save 第二批文字复查（2026-12）",
+      "replacement": "人工改写",
+      "sample": "附件夹里其实没有这张图。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "这条路",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 与 obsidian-locally-save 文字复查（2026-12）",
+      "replacement": "这种方式",
+      "sample": "这一句使用这条路。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "甩锅",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 与 obsidian-locally-save 文字复查（2026-12）",
+      "replacement": "推卸责任",
+      "sample": "这一句使用甩锅。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "基本上",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 与 obsidian-locally-save 文字复查（2026-12）",
+      "replacement": "总体",
+      "sample": "这一句使用基本上。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "压过",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 与 obsidian-locally-save 文字复查（2026-12）",
+      "replacement": "优先于",
+      "sample": "这一句使用压过。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "样子",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 与 obsidian-locally-save 文字复查（2026-12）",
+      "replacement": "内容",
+      "sample": "这一句使用样子。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "在那里跑",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 与 obsidian-locally-save 文字复查（2026-12）",
+      "replacement": "在那个仓库里执行",
+      "sample": "这一句使用在那里跑。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "跑在",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 与 obsidian-locally-save 文字复查（2026-12）",
+      "replacement": "运行在",
+      "sample": "这一句使用跑在。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "撞车",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-locally-save 逐句审计（2026-12）",
+      "replacement": "冲突",
+      "sample": "这一句使用撞车。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "吞掉",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-locally-save 逐句审计（2026-12）",
+      "replacement": "合并掉",
+      "sample": "这一句使用吞掉。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "淹掉",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-locally-save 逐句审计（2026-12）",
+      "replacement": "掩盖",
+      "sample": "这一句使用淹掉。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "顶掉",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-locally-save 逐句审计（2026-12）",
+      "replacement": "覆盖",
+      "sample": "这一句使用顶掉。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "踩过",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-locally-save 逐句审计（2026-12）",
+      "replacement": "实际出现过",
+      "sample": "这一句使用踩过。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "踩到",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-locally-save 逐句审计（2026-12）",
+      "replacement": "遇到",
+      "sample": "这一句使用踩到。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "捞回",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-locally-save 逐句审计（2026-12）",
+      "replacement": "恢复",
+      "sample": "这一句使用捞回。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "铺库",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-locally-save 逐句审计（2026-12）",
+      "replacement": "部署仓库",
+      "sample": "这一句使用铺库。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "砍掉",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-locally-save 逐句审计（2026-12）",
+      "replacement": "移除",
+      "sample": "这一句使用砍掉。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "搅坏",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-locally-save 逐句审计（2026-12）",
+      "replacement": "破坏",
+      "sample": "这一句使用搅坏。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "埋钩子",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-locally-save 逐句审计（2026-12）",
+      "replacement": "插入回调",
+      "sample": "这一句使用埋钩子。",
+      "test": "tests/test_text_consistency_rules.py"
+    },
+    {
+      "phrase": "往前走",
+      "category": "colloquial",
+      "severity": "warning",
+      "source": "obsidian-locally-save 逐句审计（2026-12）",
+      "replacement": "更新到更大的版本",
+      "sample": "这一句使用往前走。",
       "test": "tests/test_text_consistency_rules.py"
     }
   ]

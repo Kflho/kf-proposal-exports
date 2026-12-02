@@ -50,7 +50,7 @@ python scripts/deck_critique.py out/deck.pptx --md out/deck_critique.md \
 ## 和 deck_gate 的关系
 
 `deck_gate` 的步骤是：`fonts → deck_check → text_check → critique → external`。
-把 critique 放进闸门的理由是**每次生成都会跑**，而不是"想起来才看一眼"；它与模板的默认版式冲突时按
+把 critique 放进闸门的理由是**每次生成都会跑**，而不是"想起来才检查一次"；它与模板的默认版式冲突时按
 REVIEW 报，不阻断交付，但要有结论。
 
 ## 已知边界

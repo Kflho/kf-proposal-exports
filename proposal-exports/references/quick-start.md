@@ -34,7 +34,7 @@ python scripts/check_spacing.py out/route.svg
 python scripts/check_symbols.py out/route.svg
 ```
 
-两条流程最后都必须**自己看一眼**渲染结果（PNG/预览图）。脚本只做机械检查，（人工：快速开始步骤核对）
+两条流程最后都必须**自己检查一次**渲染结果（PNG/预览图）。脚本只做机械检查，（人工：快速开始步骤核对）
 看不出"这段话在图上说不通""这一页到底想说什么"。
 
 ## 输出格式（交付物）

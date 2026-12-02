@@ -117,7 +117,7 @@ python scripts/render_pptx_png.py out/项目汇报.pptx --out out/preview
 | 事情 | 谁做 |
 | --- | --- |
 | 从零生成页片 | 本 skill（`gen_deck.js` + 三条脚本） |
-| 编辑已有 `.pptx` / 套模板 / 复制页 / 清理孤儿 | 官方 `pptx` skill（`add_slide.py`、`clean.py`、`validate.py`） |
+| 编辑已有 `.pptx` / 套模板 / 复制页 / 清理没有任何引用的对象 | 官方 `pptx` skill（`add_slide.py`、`clean.py`、`validate.py`） |
 | 读别人给的 deck（提文字、看页序） | 官方 `pptx` skill（`markitdown`、`thumbnail.py`） |
 | 原生图表（`addChart`） | 本 skill 的 `gen_deck.js` 里直接调 pptxgenjs |
 
