@@ -71,6 +71,15 @@ def test_engineering_colloquial_is_warning(tmp_path):
     assert any("跑一次" in item.message for item in hits)
 
 
+def test_imperative_negative_is_warning(tmp_path):
+    path = write_md(tmp_path, "## 导出前别把临时文件留在目录里\n\n正文一句话。\n")
+    report = text_check.check_file(path)
+    hits = [i for i in report.warnings if i.code == "ai-phrase"]
+    assert hits, report.warnings
+    assert any("别把" in item.message for item in hits)
+    assert report.ok
+
+
 def _deck_with(tmp_path, bullets, notes=""):
     prs = Presentation()
     prs.slide_width = Inches(13.333)

@@ -259,7 +259,7 @@ def check_deck(path, margin: float = 0.5, aspect_tol: float = 0.02,
                     add(level, "text-overflow", index,
                         f"文字估算 {est:.2f}in > 框高 {h:.2f}in（{text.strip()[:16]!r}）")
 
-        # 4) 令牌：渐变与阴影（用平色和色阶分层，别用装饰）
+        # 4) 令牌：渐变与阴影（用平色和色阶分层，装饰性渐变算违规）
         xml = _slide_xml(slide)
         if GRADIENT_RE.search(xml):
             add("error", "gradient-fill", index, "出现渐变填充/底色：改用平色或同色系色阶")

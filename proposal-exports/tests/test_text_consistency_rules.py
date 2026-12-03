@@ -85,6 +85,24 @@ NEGATION_SAMPLES = [
     "定位经历了一个变化过程。",
 ]
 
+# 把规则写成祈使否定：改成正面陈述，写清谁在什么条件下做什么
+IMPERATIVE_SAMPLES = [
+    "别把临时文件留在临时目录里。",
+    "不要让插件加载阶段去读磁盘。",
+    "不许把脚本内容拆成两份。",
+    "切勿把剪贴板写成半份内容。",
+    "导出前别把默认值写进用户设置。",
+]
+
+# 正常词形与疑问句不按祈使否定误报
+IMPERATIVE_FALSE_POSITIVES = [
+    "分别把两张图改名，再把链接对齐。",
+    "识别出来之后就把链接换掉。",
+    "要不要把这条消息删掉？",
+    "特别用心的排版。",
+    "类别区分清楚。",
+]
+
 # 工程口语动词：同一动作有书面语说法时按词表报 warning
 REGISTER_SAMPLES = [
     "截图走 CDP 接口，不截桌面。",
@@ -138,6 +156,20 @@ def test_negation_samples_are_warnings(tmp_path: Path) -> None:
         assert any(item["rule"] == "BANNED-AI" for item in findings), (sample, findings)
         assert all(item["severity"] == "warning" for item in findings
                    if item["rule"] == "BANNED-AI"), (sample, findings)
+
+
+def test_imperative_negatives_are_warnings(tmp_path: Path) -> None:
+    for sample in IMPERATIVE_SAMPLES:
+        findings = scan_text(tmp_path, sample)
+        hits = [item for item in findings if item["rule"] == "BANNED-AI"]
+        assert hits, (sample, findings)
+        assert all(item["severity"] == "warning" for item in hits), (sample, hits)
+
+
+def test_imperative_false_positives_are_not_reported(tmp_path: Path) -> None:
+    for sample in IMPERATIVE_FALSE_POSITIVES:
+        findings = scan_text(tmp_path, sample)
+        assert not [item for item in findings if item["rule"] == "BANNED-AI"], (sample, findings)
 
 
 def test_official_jargon_is_register_scoped(tmp_path: Path) -> None:

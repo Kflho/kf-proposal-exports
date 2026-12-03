@@ -127,6 +127,18 @@ AI 常在结论之外补一句否定：`不能当作…引用`、`并非…的�
 
 机械检查只对上述常见句式报 warning，不代判断；否定句是否保留由人工按结论核对。
 
+### 否定祈使句（只用于必须列出的禁止事项）
+
+规范用「直接描述内容」：写清谁在什么条件下做什么。AI 常把规则写成「别…」「不要…」：主语省掉，对象与后果也省掉，读者要自己补。否定祈使句只用于必须列出的禁止事项（安全、兼容性、数据损坏这类硬约束），并且写出对象与该禁止事项要排除的后果。
+
+| 反例（无意义的否定祈使句） | 正例（直接描述内容） |
+| --- | --- |
+| 别把临时文件留在临时目录 | 临时文件用完即删；需要复用时写到固定路径 |
+| 不能让用户第一次复制等十秒 | 加载后在后台空执行一次，用户第一次复制直接走判过的缓存 |
+| 别让加载流程断掉 | 读取失败时保留默认值，加载照常结束 |
+
+机械检查对「别 / 不要 / 不许 / 不准 / 勿 + 把、让、用、写、改…」报 warning（`ai_patterns`）；`不得`、`禁止`、`必须` 这类规范用语不在此列。判定方法：删掉这句否定，规则是否还成立；成立就按直接描述的写法落笔，属于必须列出的禁止事项就补上对象与后果。
+
 ### 词表维护（每次复查的出口）
 
 词表只有一份：`assets/text/banned.json`。`text_check.py` 与 `text_consistency.py` 都读它，后者由 `check_all.py --project` 每轮调用。分类与严重程度：
@@ -136,7 +148,7 @@ AI 常在结论之外补一句否定：`不能当作…引用`、`并非…的�
 | `words` | 高置信度 AI 词、反问式标题 | error |
 | `colloquial` | 口语、行话、比喻 | warning |
 | `register` | 工程口语动词（走 / 进 / 跑 / 拷 / 弄 / 搞 / 攒 / 捞 / 塞 / 搬 / 砍 / 填 + 技术对象） | warning |
-| `ai_patterns` | 空泛过程、无关否定、翻译腔句式（正则） | warning |
+| `ai_patterns` | 空泛过程、无关否定、祈使式否定、翻译腔句式（正则） | warning |
 | `patterns` | 公式化开头（正则） | error |
 | `allow_context` | 专业术语的允许语境 | — |
 | `verdict_markers` | 标题判断词（`text_check.py` 使用） | — |
@@ -146,7 +158,7 @@ AI 常在结论之外补一句否定：`不能当作…引用`、`并非…的�
 人工复查发现新的通用表达时，按以下顺序处理：
 
 1. 先判断是不是通用模式。只属于当前稿件的，改稿即可；同类问题会重复出现的，写入词表。
-2. 按上表选择分类。反问式标题、空泛过程放 `words`（error）；口语、行话、比喻放 `colloquial`（warning）；空泛句式、无关否定放 `ai_patterns`（warning）。专业语境另在 `allow_context` 里写允许搭配，避免误伤术语；官话与行业词不写入本表。
+2. 按上表选择分类。反问式标题、空泛过程放 `words`（error）；口语、行话、比喻放 `colloquial`（warning）；空泛句式、无关否定、祈使式否定放 `ai_patterns`（warning）。专业语境另在 `allow_context` 里写允许搭配，避免误伤术语；官话与行业词不写入本表。
 3. 在 `tests/test_text_consistency_rules.py` 的 `NEW_PHRASES` 增加一条样例，并在 `tests/test_text_check.py` 确认另一套检查也能报。
 4. 运行 `python -m pytest -q tests/test_text_check.py tests/test_text_consistency_rules.py tests/test_self_checks.py`，再运行 `python scripts/text_consistency.py --root <项目>`；把日期、来源、原句、归类、改法记进 `assets/text/review-log.json`。
 

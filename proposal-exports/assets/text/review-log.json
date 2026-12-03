@@ -1,7 +1,16 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-03",
   "note": "每次人工复查发现的通用表达问题记在这里；官话与行业词按语体判断，不进本表。入表前先在 banned.json 对应分类和 tests/test_text_consistency_rules.py 里登记。",
   "entries": [
+    {
+      "phrase": "(?<![识分差特告类区个性级派离鉴辨判])别(?=把|让|用|写|改|动|碰|删|加|拿|问|猜|当成|像|指望|放)",
+      "category": "ai_patterns",
+      "severity": "warning",
+      "source": "obsidian-note-tidy 加载排查（2026-12-03）：规则写成祈使否定",
+      "sample": "别把临时文件留在临时目录里。",
+      "replacement": "改成正面陈述：写清谁在什么条件下做什么；保留否定时写出对象与该误区造成的后果",
+      "test": "tests/test_text_consistency_rules.py"
+    },
     {
       "phrase": "在当今[^。，\\n]{0,20}(背景|时代|社会)下",
       "category": "ai_filler",

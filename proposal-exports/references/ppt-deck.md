@@ -103,7 +103,7 @@ python scripts/render_pptx_png.py out/项目汇报.pptx --out out/preview
 
 | 现象 | 根因 | 处理 |
 | --- | --- | --- |
-| 公式周围有白框/横线 | 公式 PNG 白底，落在浅色卡片上 | `formula_png.py` 默认透明；不要用 `--no-alpha` |（人工：页片检查单）
+| 公式周围有白框/横线 | 公式 PNG 白底，落在浅色卡片上 | `formula_png.py` 默认输出透明背景，保持默认参数；加 `--no-alpha` 会生成白底 |（人工：页片检查单）
 | 句号独占一行 | 文本框宽度差一个字 | 加宽 0.2in 或缩一句；`deck_check.py --strict` 会报 |
 | 图片被压扁/拉长 | 按框硬拉，没算真实比例 | 用 `sizes.json` 的宽高比算高度（模板里的 `hOf()`） |
 | 要点像代码（`u_r`） | 下标写成纯文本 | 用 run + `subscript: true`；表格单元格同样支持 |
