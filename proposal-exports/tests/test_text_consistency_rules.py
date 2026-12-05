@@ -172,6 +172,21 @@ def test_imperative_false_positives_are_not_reported(tmp_path: Path) -> None:
         assert not [item for item in findings if item["rule"] == "BANNED-AI"], (sample, findings)
 
 
+# 合成词里的字不单独报：认作 在「确认作者」里不是口语
+ALLOW_CONTEXT_SAMPLES = [
+    ("确认作者顺序与通讯作者。", False),
+    ("样本被认作异常。", True),
+]
+
+
+def test_allow_context_suppresses_compound(tmp_path: Path) -> None:
+    for sample, expected in ALLOW_CONTEXT_SAMPLES:
+        findings = scan_text(tmp_path, sample)
+        hits = [item for item in findings
+                if item["rule"] == "BANNED-COLLOQUIAL" and "认作" in item["text"]]
+        assert bool(hits) == expected, (sample, findings)
+
+
 def test_official_jargon_is_register_scoped(tmp_path: Path) -> None:
     """官话不是 AI 味：技术文档按官话报，公文语体不报。"""
     technical = scan_text(tmp_path, "本方案赋能产业链，形成闭环，具有里程碑意义。")

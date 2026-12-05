@@ -489,7 +489,7 @@ python scripts/text_consistency.py --root <项目> --register academic --warning
 | 内容分离 | 开发文档 / 产物 / 不同产物之间不互相搬运 | 每类文件抽查首段，无角色词串台 |
 | 一致性 | 代码、文档、帮助、笔记同一说法 | 交叉检索 0 冲突 |
 | 机械守卫 | 规则有脚本、有测试，并进收尾闸门 | 脚本与用例 |
-| 文档文字 | 任务书、大纲、说明经 `check_docs.py --project <项目>` 检查（随 `check_all.py --project` 一起跑），0 error | 闸门输出 |
+| 文档文字 | 任务书、大纲、说明经 `check_docs.py --project <项目>` 检查（随 `check_all.py --project` 一起跑），0 error；无远程库、进不了总账的项目逐文件跑 `text_check.py <文件>`，并按 `<kf-standard>/references/writing.md`「落笔」第 6 条核对条目写法 | 闸门输出 / 逐文件结果 |
 
 术语表本身也是交付物：概念 / 唯一叫法 / 禁用别名 / 例外（引用原话、代码字段），跟着项目走。
 
