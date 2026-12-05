@@ -65,7 +65,11 @@ python scripts/tex_diff.py 旧.tex 新.tex --json data/修订.json --fail-on-cha
 | 从本地 `.bib` 检索与生成引用片段 | `bib-search-citation` | 同库 |
 | 投稿信与期刊匹配 | `cover-letter` | 同库 |
 
-安装：`npx skills add bahayonghang/academic-writing-skills`，或 clone 后把需要的子 skill 复制进 skills 目录。依赖 Python 3.10+、`uv`、MiKTeX/TeX Live（`latexmk`、`chktex`）；PDF 审计另需 `pdfplumber`。本机 `uv` 未装，`paper-audit` 与部分脚本要先装 `uv`。
+已装在本机：`C:\Users\kaho1\.dsh\skills\academic-writing-skills`（仓库根有入口 `SKILL.md`，指向 8 个子 skill），`uv 0.13.13` 已装。仓根有 `pyproject.toml` 与 `uv.lock`，运行 `uv run python academic-writing-skills/<name>/scripts/<script>.py`；只用标准库的脚本（如 `check_references.py`）也可以直接用 `python` 跑。
+
+示例：`python academic-writing-skills/latex-paper-en/scripts/check_references.py 论文.tex`。输出多为 P2 提示，逐条判断：双栏论文里正文先引用、图表后出现是正常现象；没有被 `\eqref` 引用的公式编号也无碍。
+
+换机器：clone 到 harness 目录（`~/.dsh/skills`）后按 `kf-resources-management` 的 `<kf-resources>/references/skill-install.md` 写入口 `SKILL.md` 并登记 `skill-list.json`。依赖 Python 3.10+、MiKTeX/TeX Live（`chktex`）；`latexmk` 需要 perl，本机没有；PDF 审计另需 `pdfplumber`。
 
 用法边界：它的建议是 diff 注释（Before/After/Rationale），改稿仍按本仓流程写入文件；它不编造实验与引用，证据不足处标 `PENDING VERIFICATION`。
 
