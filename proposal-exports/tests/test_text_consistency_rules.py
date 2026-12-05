@@ -172,18 +172,19 @@ def test_imperative_false_positives_are_not_reported(tmp_path: Path) -> None:
         assert not [item for item in findings if item["rule"] == "BANNED-AI"], (sample, findings)
 
 
-# 合成词里的字不单独报：认作 在「确认作者」里不是口语
+# 合成词里的字不单独报：认作 在「确认作者」里不是口语；闭环 在「闭环控制」里是控制术语
 ALLOW_CONTEXT_SAMPLES = [
-    ("确认作者顺序与通讯作者。", False),
-    ("样本被认作异常。", True),
+    ("确认作者顺序与通讯作者。", "认作", False),
+    ("样本被认作异常。", "认作", True),
+    ("网络入侵、执行器操纵与闭环控制不在范围内。", "闭环", False),
+    ("本方案形成闭环，落地见效。", "闭环", True),
 ]
 
 
 def test_allow_context_suppresses_compound(tmp_path: Path) -> None:
-    for sample, expected in ALLOW_CONTEXT_SAMPLES:
+    for sample, word, expected in ALLOW_CONTEXT_SAMPLES:
         findings = scan_text(tmp_path, sample)
-        hits = [item for item in findings
-                if item["rule"] == "BANNED-COLLOQUIAL" and "认作" in item["text"]]
+        hits = [item for item in findings if word in item["text"]]
         assert bool(hits) == expected, (sample, findings)
 
 
