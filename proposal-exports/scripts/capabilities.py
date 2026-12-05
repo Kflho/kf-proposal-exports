@@ -50,6 +50,7 @@ CAPABILITIES: list[Capability] = [
     Capability("页片-预览 PNG", "scripts/render_pptx_png.py", "references/ppt-deck.md", "test_render"),
     Capability("页片-换图", "scripts/update_pptx_images.py", "SKILL.md", "test_pptx_edit"),
     Capability("页片-重排图片框", "scripts/fit_pptx_frames.py", "SKILL.md", "test_pptx_edit"),
+    Capability("论文-改稿核对", "scripts/tex_diff.py", "references/paper-writing.md", "test_tex_diff"),
     Capability("文本-一致性", "scripts/text_consistency.py", "references/text-quality.md",
                "test_text_consistency"),
     Capability("文本-笔记去重与引用", "scripts/note_dedup.py", "references/text-quality.md",

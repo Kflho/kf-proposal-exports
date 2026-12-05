@@ -1,6 +1,6 @@
 ---
 name: kf-proposal-exports
-description: "中文技术申报书/方案/答辩与产品界面的**交付物规范**：①配图（SVG 优先，可导入 PPT 编辑）——三类图版式（总体框架图、技术路线图、研究计划矩阵）、配色与字体令牌、文字与符号规范、指标表述规范、几何自检与一致性自检；②页片（PPT）与报告文字——页计划与 action title、版式令牌、公式 PNG、页片静态自检、口播备注、文字去 AI 味检查；③MATLAB 数据图产物——统一入口 run_visualization、PNG/600 dpi、中英双语路径、标题单行；④产品界面（弹窗、设置页、状态栏、通知）的结构、文案、状态与审查流程——截图基线、度量、闸门。触发词：画图, 配图, 申报书配图, 技术路线图, 总体框架图, 检查图片, 文字越界, 做PPT, 做个PPT, 幻灯片, 页片, 汇报PPT, 答辩PPT, 讲解PPT, 把讲稿做成PPT, 页稿成片, 报告文字, 标题像话题, 检查PPT文字, 口播稿, MATLAB 出图, 数据图规范, matlab figure, paper figure, draw diagram, proposal figure, technical roadmap, framework figure, check svg text, slide deck, presentation, pptx, speaker notes, 做或改页片, 套模板, 维护生成器, 评估审美, 写评审理由, 交付前自检, 改界面, 界面乱, 字太多, 读不下去, 不好看, 弹窗, 设置页, 状态栏, 界面截图, 界面审查, UI 审查, 写或改任务书, 项目文档, 大纲, 说明."
+description: "中文技术申报书/方案/答辩与产品界面的**交付物规范**：①配图（SVG 优先，可导入 PPT 编辑）——三类图版式（总体框架图、技术路线图、研究计划矩阵）、配色与字体令牌、文字与符号规范、指标表述规范、几何自检与一致性自检；②页片（PPT）与报告文字——页计划与 action title、版式令牌、公式 PNG、页片静态自检、口播备注、文字去 AI 味检查；③MATLAB 数据图产物——统一入口 run_visualization、PNG/600 dpi、中英双语路径、标题单行；④产品界面（弹窗、设置页、状态栏、通知）的结构、文案、状态与审查流程——截图基线、度量、闸门；⑤论文（LaTeX）——改稿流程、改动核对（tex_diff）、编译与页数、引用补充、期刊模板对照。触发词：画图, 配图, 申报书配图, 技术路线图, 总体框架图, 检查图片, 文字越界, 做PPT, 做个PPT, 幻灯片, 页片, 汇报PPT, 答辩PPT, 讲解PPT, 把讲稿做成PPT, 页稿成片, 报告文字, 标题像话题, 检查PPT文字, 口播稿, MATLAB 出图, 数据图规范, matlab figure, paper figure, draw diagram, proposal figure, technical roadmap, framework figure, check svg text, slide deck, presentation, pptx, speaker notes, 做或改页片, 套模板, 维护生成器, 评估审美, 写评审理由, 交付前自检, 改界面, 界面乱, 字太多, 读不下去, 不好看, 弹窗, 设置页, 状态栏, 界面截图, 界面审查, UI 审查, 写或改任务书, 项目文档, 大纲, 说明, 写论文, 改论文, 补引用, LaTeX 改稿, 期刊模板, 投稿检查."
 metadata:
   version: "2.0.7"
   last_updated: "2026-10-23"
@@ -28,6 +28,7 @@ metadata:
 | **文字**（所有写出来的文字） | 页计划、标题序列、正文、代码与界面文字 | 规范：`<kf-standard>/references/writing.md`；入口：`<kf-standard>/scripts/check_text.py`；页片专用检查：`text_check.py` |
 | **产品界面**（弹窗 / 设置页 / 状态栏 / 通知） | 结构、状态区、操作区、空态与错误态、界面文案 | 结构：`references/interface.md`；流程：`references/interface-review.md`；语体与用词：`<kf-standard>/references/writing.md`；截图：`templates/ui-review/` |
 | **MATLAB 数据图产物** | PNG（论文/报告图），中英双语路径 | `<kf-standard>/references/matlab-figures.md` + `<kf-standard>/assets/matlab/export_figure.m` + 共享库 `matlab-project-utils` |
+| **论文（LaTeX）** | 改稿后的 `.tex` + 编译 PDF + 改动核对报告 | `references/paper-writing.md` + `scripts/tex_diff.py`；格式与语法调外部 `academic-writing-skill` |
 
 ## 能力分层
 
@@ -36,7 +37,7 @@ metadata:
 | 层 | 内容 | 何时加载 |
 | --- | --- | --- |
 | **常驻** | 本文件：触发、画布与令牌、工作流、规则、脚本表 | 每次会话 |
-| **选择性** | `references/`：画图取 `<kf-standard>/references/figure-types.md`；页片取 [ppt-deck](references/ppt-deck.md)；文字取 [text-quality](references/text-quality.md)/[text-norms](references/text-norms.md)；界面取 [interface](references/interface.md)/[interface-review](references/interface-review.md)；外部能力取 [external-deck](references/external-deck.md)；生成器取 [deck-generator](references/deck-generator.md)；模板取 [deck-template](references/deck-template.md)；审美取 [deck-critique](references/deck-critique.md)；目视取 [verification](references/verification.md)；MATLAB 取 `<kf-standard>/references/matlab-figures.md` | 流程走到那一步 |
+| **选择性** | `references/`：画图取 `<kf-standard>/references/figure-types.md`；页片取 [ppt-deck](references/ppt-deck.md)；文字取 [text-quality](references/text-quality.md)/[text-norms](references/text-norms.md)；界面取 [interface](references/interface.md)/[interface-review](references/interface-review.md)；外部能力取 [external-deck](references/external-deck.md)；生成器取 [deck-generator](references/deck-generator.md)；模板取 [deck-template](references/deck-template.md)；审美取 [deck-critique](references/deck-critique.md)；目视取 [verification](references/verification.md)；MATLAB 取 `<kf-standard>/references/matlab-figures.md`；论文改稿取 [paper-writing](references/paper-writing.md) | 流程走到那一步 |
 | **交付前一次** | `deck_gate.py`（字体 → 静态 → 文字 → 审美 → 外部审计）+ 预览 PNG | 闸门调用 |
 
 > 图片排版调整：先调版式，再调文案；版式定了执行 `<kf-standard>/scripts/check_overlap.py` / `check_symbols.py`，最后目视。
@@ -91,11 +92,12 @@ metadata:
 | 配图 | 工具随规范在 kf-standard：`<kf-standard>/scripts/check_overlap.py`、`check_symbols.py`、`check_connectors.py`、`check_consistency.py`、`check_spacing.py`、`render_svg.py`、`audit_text.py`、`svg_to_pdf.py` |
 | 页片 | `scripts/formula_png.py`、`scripts/deck_check.py`、`scripts/text_check.py`、`scripts/deck_fonts.py`、`scripts/deck_gate.py`、`scripts/deck_spec.py`、`scripts/deck_template.py`、`scripts/deck_critique.py`、`scripts/render_pptx_png.py`、`scripts/update_pptx_images.py`、`scripts/fit_pptx_frames.py` |
 | 文本 | 总入口在 `<kf-standard>/scripts/check_text.py`；本行是实现脚本，供维护与页片专用检查：`scripts/text_consistency.py`、`scripts/readability_check.py`、`scripts/ui_text_check.py`、`scripts/note_dedup.py` |
+| 论文 | `scripts/tex_diff.py`（两版 `.tex` 的段落级改动核对） |
 | 界面 | `templates/ui-review/capture_ui.py`（逐屏截图与度量）、`ui_audit.js`（六类指标）；截图底层调 `kf-personal-service/scripts/ui/cdp.py`；桌面窗口用同目录的 `clicker.py shot` |
 
 ## 外部能力调用
 
-数据图 → `scipilot-figure-skill` / `nature-figure`；审计 → `nature-figure` 的 audit 脚本；原生 PPT/AI → `svg-native-pptx`；页片 → `nature-paper2ppt` / `academic-ppt`。命令与判读见 [external-calls.md](references/external-calls.md)、[external-deck.md](references/external-deck.md)。
+数据图 → `scipilot-figure-skill` / `nature-figure`；审计 → `nature-figure` 的 audit 脚本；原生 PPT/AI → `svg-native-pptx`；页片 → `nature-paper2ppt` / `academic-ppt`。论文的格式、语法、逻辑与投稿审计 → `academic-writing-skill` 的 `latex-paper-en` / `paper-audit`，分工与命令见 [paper-writing](references/paper-writing.md)。命令与判读见 [external-calls.md](references/external-calls.md)、[external-deck.md](references/external-deck.md)。
 
 ## 文字严谨性
 
@@ -113,6 +115,7 @@ metadata:
 | 改界面、界面乱/字太多/读不下去/没美感 | [interface-review](references/interface-review.md) + [interface](references/interface.md)；审美取外部 taste-skill 的 `app-screens.md` | `before/`、`after/` 截图 + `report.md` + 闸门 |
 | 只改界面文案（弹窗/设置页/状态栏） | [text-quality](references/text-quality.md)「用户交互文字」+ [interface](references/interface.md) 第 5 节 | 文案清单 + 文本检查 0 error |
 | 写申报书 / 方案 / 报告文字 | [project-content](references/project-content.md) + [text-quality](references/text-quality.md) + [text-norms](references/text-norms.md) | 段落 |
+| 写论文、按审稿意见改稿、换期刊模板、补引用、核对这一版改了什么 | [paper-writing](references/paper-writing.md) | 改稿后的 `.tex` + 编译 PDF + `tex_diff` 报告 |
 | 写或改任务书 / 项目文档 / 大纲 / 说明 | [text-quality](references/text-quality.md)「语言风格检查」 | 文档 |
 | 交付前自检 | [verification](references/verification.md) + [quality](references/quality.md) + [quick-start](references/quick-start.md) | 打勾清单 |
 | 外部能力（数据图/审计/原生 PPT） | [external-calls](references/external-calls.md) + [external-deck](references/external-deck.md) | 调用 |
