@@ -13,7 +13,7 @@ patterns in **user-facing** text:
 - the shared word list `assets/text/banned.json` (words / colloquial / register /
   ai_patterns / patterns), also read by `text_check.py`;
 - with --exports: report text plus figure links, alt text, captions, figure
-  numbering and orphan images under bin/exports.
+  numbering and orphan images under outputs.
 
 It cannot judge context like humanizer-zh does.  Findings marked ERROR block the
 release; WARNING asks for an editorial pass.  Official/register words such as
@@ -326,8 +326,8 @@ CAPTION_RE = re.compile(r'^\*?图\s*(\d+)')
 
 
 def exports_dirs(root: Path) -> list[Path]:
-    """项目产出目录：bin/exports 优先，兼容旧版 exports/。"""
-    return [p for p in (root / 'bin' / 'exports', root / 'exports') if p.is_dir()]
+    """项目产出目录：outputs 优先，兼容旧版 outputs 与 exports/。"""
+    return [p for p in (root / 'outputs', root / 'bin' / 'exports', root / 'exports') if p.is_dir()]
 
 
 def _finding(file: str, line: int, rule: str, title: str, severity: str,
@@ -467,7 +467,7 @@ def main(argv=None) -> int:
     parser.add_argument('--json', action='store_true')
     parser.add_argument('--warnings', action='store_true', help='同时打印 warning（默认只打印 error）')
     parser.add_argument('--exports', action='store_true',
-                        help='scan bin/exports text + report image/caption/number/orphan checks')
+                        help='scan outputs text + report image/caption/number/orphan checks')
     parser.add_argument('--commit', action='store_true',
                         help='同时检查最近一次提交说明（按 warning 报）')
     parser.add_argument('--register', default='technical',

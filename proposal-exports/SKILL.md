@@ -28,7 +28,7 @@ metadata:
 | **文字**（所有写出来的文字） | 页计划、标题序列、正文、代码与界面文字 | 规范：`<kf-standard>/references/writing.md`；入口：`<kf-standard>/scripts/check_text.py`；页片专用检查：`text_check.py` |
 | **产品界面**（弹窗 / 设置页 / 状态栏 / 通知） | 结构、状态区、操作区、空态与错误态、界面文案 | 结构：`references/interface.md`；流程：`references/interface-review.md`；语体与用词：`<kf-standard>/references/writing.md`；截图：`templates/ui-review/` |
 | **MATLAB 数据图产物** | PNG（论文/报告图），中英双语路径 | `<kf-standard>/references/matlab-figures.md` + `<kf-standard>/assets/matlab/export_figure.m` + 共享库 `matlab-project-utils` |
-| **论文（LaTeX）** | 改稿后的 `.tex` + 编译 PDF + 改动核对报告 | `references/paper-writing.md` + `scripts/tex_diff.py`；格式与语法调外部 `academic-writing-skill` |
+| **论文（LaTeX）** | 改稿后的 `.tex` + 编译 PDF + 改动核对报告 | `references/paper-writing.md` + `scripts/tex_diff.py` + `scripts/check_citations.py`；版式见 `kf-standard`「论文格式」，格式与语法调外部 `academic-writing-skill` |
 
 ## 能力分层
 
@@ -92,7 +92,7 @@ metadata:
 | 配图 | 工具随规范在 kf-standard：`<kf-standard>/scripts/check_overlap.py`、`check_symbols.py`、`check_connectors.py`、`check_consistency.py`、`check_spacing.py`、`render_svg.py`、`audit_text.py`、`svg_to_pdf.py` |
 | 页片 | `scripts/formula_png.py`、`scripts/deck_check.py`、`scripts/text_check.py`、`scripts/deck_fonts.py`、`scripts/deck_gate.py`、`scripts/deck_spec.py`、`scripts/deck_template.py`、`scripts/deck_critique.py`、`scripts/render_pptx_png.py`、`scripts/update_pptx_images.py`、`scripts/fit_pptx_frames.py` |
 | 文本 | 总入口在 `<kf-standard>/scripts/check_text.py`；本行是实现脚本，供维护与页片专用检查：`scripts/text_consistency.py`、`scripts/readability_check.py`、`scripts/ui_text_check.py`、`scripts/note_dedup.py` |
-| 论文 | `scripts/tex_diff.py`（两版 `.tex` 的段落级改动核对） |
+| 论文 | `scripts/tex_diff.py`（两版 `.tex` 的段落级改动核对）、`scripts/check_citations.py`（引用与参考文献编号顺序核对）、`scripts/check_tex_source.py`（源码注释核对） |
 | 界面 | `templates/ui-review/capture_ui.py`（逐屏截图与度量）、`ui_audit.js`（六类指标）；截图底层调 `kf-personal-service/scripts/ui/cdp.py`；桌面窗口用同目录的 `clicker.py shot` |
 
 ## 外部能力调用
@@ -101,7 +101,7 @@ metadata:
 
 ## 文字严谨性
 
-专有名词、概念、指标口径先按 `kf-personal-development` 的前期调研核对权威来源再落笔；调研发现在 `bin/reference_docs/` 留档，用户笔记只放结论。术语按权威来源命名，网络口语不作为定义。
+专有名词、概念、指标口径先按 `kf-personal-development` 的前期调研核对权威来源再落笔；调研发现在 `docs/reference_docs/` 留档，用户笔记只放结论。术语按权威来源命名，网络口语不作为定义。
 
 词表与复查：`assets/text/banned.json` 是 `text_check.py` 与 `text_consistency.py` 共享的词表，只收 AI 味与口语行话；官话与行业词按情景与语体判断（见 [text-quality.md](references/text-quality.md)「语言风格与情景匹配」）。新表达写入词表、补测试、记 `assets/text/review-log.json`。
 
@@ -115,7 +115,7 @@ metadata:
 | 改界面、界面乱/字太多/读不下去/没美感 | [interface-review](references/interface-review.md) + [interface](references/interface.md)；审美取外部 taste-skill 的 `app-screens.md` | `before/`、`after/` 截图 + `report.md` + 闸门 |
 | 只改界面文案（弹窗/设置页/状态栏） | [text-quality](references/text-quality.md)「用户交互文字」+ [interface](references/interface.md) 第 5 节 | 文案清单 + 文本检查 0 error |
 | 写申报书 / 方案 / 报告文字 | [project-content](references/project-content.md) + [text-quality](references/text-quality.md) + [text-norms](references/text-norms.md) | 段落 |
-| 写论文、按审稿意见改稿、换期刊模板、补引用、核对这一版改了什么 | [paper-writing](references/paper-writing.md) | 改稿后的 `.tex` + 编译 PDF + `tex_diff` 报告 |
+| 写论文、按审稿意见改稿、换期刊模板、补引用、核对引用编号、核对这一版改了什么 | [paper-writing](references/paper-writing.md) | 改稿后的 `.tex` + 编译 PDF + `tex_diff` 与 `check_citations` 报告 |
 | 写或改任务书 / 项目文档 / 大纲 / 说明 | [text-quality](references/text-quality.md)「语言风格检查」 | 文档 |
 | 交付前自检 | [verification](references/verification.md) + [quality](references/quality.md) + [quick-start](references/quick-start.md) | 打勾清单 |
 | 外部能力（数据图/审计/原生 PPT） | [external-calls](references/external-calls.md) + [external-deck](references/external-deck.md) | 调用 |

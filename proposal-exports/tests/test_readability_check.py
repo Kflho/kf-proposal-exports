@@ -83,7 +83,7 @@ def test_allow_list_suppresses_term(tmp_path: Path) -> None:
 
 
 def test_glossary_suppresses_term_count(tmp_path: Path) -> None:
-    write(tmp_path, "bin/reference_docs/术语表.md", "完整副本：整个仓库的一份快照。\n")
+    write(tmp_path, "docs/reference_docs/术语表.md", "完整副本：整个仓库的一份快照。\n")
     write(tmp_path, "src/ui.ts", "new Notice('已导出一份完整副本。');\n")
     _, terms = scan(tmp_path)
     assert "完整副本" not in terms
@@ -245,7 +245,7 @@ def test_readme_dev_content_is_reported(tmp_path: Path) -> None:
     assert any(item["rule"] == "R15" for item in findings)
 
 def test_doc_repo_path_is_reported(tmp_path: Path) -> None:
-    write(tmp_path, "bin/reference_docs/材料.md", "# 材料\n\n原文放在 bin/reference_docs/references/ 下。\n")
+    write(tmp_path, "docs/reference_docs/材料.md", "# 材料\n\n原文放在 docs/reference_docs/references/ 下。\n")
     findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": "", "skip": []}, docs=True)
     hit = next(item for item in findings if item["rule"] == "R17")
     assert hit["severity"] == "warning"
@@ -253,14 +253,14 @@ def test_doc_repo_path_is_reported(tmp_path: Path) -> None:
 
 
 def test_readme_repo_path_is_not_flagged(tmp_path: Path) -> None:
-    write(tmp_path, "README.md", "# 项目\n\n材料放在 bin/reference_docs/references/ 下。\n")
+    write(tmp_path, "README.md", "# 项目\n\n材料放在 docs/reference_docs/references/ 下。\n")
     findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": "", "skip": []}, docs=True)
     assert not any(item["rule"] == "R17" for item in findings)
 
 def test_same_paragraph_across_files_is_reported(tmp_path: Path) -> None:
     body = "本节说明三类材料的用法，文献原文摘原文标出处，政策文本逐条比对表述差异，公开案例给四重意蕴做佐证，其余从略。"
-    write(tmp_path, "bin/reference_docs/大纲.md", "# 大纲\n\n" + body + "\n")
-    write(tmp_path, "bin/reference_docs/术语表.md", "# 术语表\n\n" + body + "\n")
+    write(tmp_path, "docs/reference_docs/大纲.md", "# 大纲\n\n" + body + "\n")
+    write(tmp_path, "docs/reference_docs/术语表.md", "# 术语表\n\n" + body + "\n")
     findings, _ = rc.scan(tmp_path, None, {"allow": [], "glossary": "", "skip": []}, docs=True)
     hits = [item for item in findings if item["rule"] == "R18"]
     assert hits and hits[0]["severity"] == "warning"

@@ -20,7 +20,7 @@
     python scripts/readability_check.py --root <项目> --json
 
 项目可以在根上放 `readability.json`：
-    {"allow": ["留包", "完整副本"], "glossary": "bin/reference_docs/术语表.md"}
+    {"allow": ["留包", "完整副本"], "glossary": "docs/reference_docs/术语表.md"}
 `allow` 里的词不再报；`glossary` 里登记过的术语不再报"未解释"。
 
 退出码：0 没有 error；1 有 error；2 参数 / 目录问题。
@@ -182,7 +182,7 @@ CONTEXT_RULES = [
 # 交付文档里写仓库路径：读者手里只有这一份文件，按路径找不到东西
 DOC_PATH_RULES = [
     ('R17', '文档里写了仓库内的路径',
-     r'(?<![\w/\\])(?:bin|data|dev|src|lib)/[A-Za-z0-9_\-./\u4e00-\u9fff]*',
+     r'(?<![\w/\\])(?:bin|data|dev|src|lib|docs|outputs|inputs|resources)/[A-Za-z0-9_\-./\u4e00-\u9fff]*',
      '写文件名与来源（「《可引用的材料》第二节」），路径只留在 README、AGENTS 与脚本注释里'),
 ]
 
@@ -228,8 +228,9 @@ def load_config(root: Path) -> dict:
 
 
 def glossary_text(root: Path, config: dict) -> str:
-    rel = config.get('glossary') or 'bin/reference_docs/术语表.md'
-    for path in (root / rel, root / 'bin' / 'reference_docs' / '术语表.md'):
+    rel = config.get('glossary') or 'docs/reference_docs/术语表.md'
+    for path in (root / rel, root / 'docs' / 'reference_docs' / '术语表.md',
+                 root / 'bin' / 'reference_docs' / '术语表.md'):
         if path.is_file():
             return path.read_text(encoding='utf-8', errors='replace')
     return ''

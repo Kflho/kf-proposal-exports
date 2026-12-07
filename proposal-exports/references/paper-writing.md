@@ -1,6 +1,6 @@
 # 论文撰写与改稿（LaTeX）
 
-管英文/中文 LaTeX 论文的改稿流程与产物核对：定基线、改稿、核对改动、编译、页数与引用检查。期刊的具体要求（页数、模板、作者简介、评审方式）放项目的 `bin/reference_docs/` 或 `bin/requirement_docs/`，本册只写流程与工具，不存某一家期刊的条文。
+管英文/中文 LaTeX 论文的改稿流程与产物核对：定基线、改稿、核对改动、编译、页数与引用检查。期刊的具体要求（页数、模板、作者简介、评审方式）放项目的 `docs/reference_docs/` 或 `docs/requirement_docs/`，本册只写流程与工具，不存某一家期刊的条文。
 
 ## 何时读
 
@@ -17,8 +17,8 @@
 | 3 核对改动 | `python scripts/tex_diff.py 旧.tex 新.tex --md data/修订.md` | 新增/删除/改写逐条看过，引用键变化无意外 |
 | 4 编译 | `pdflatex → bibtex → pdflatex ×2`；日志无 `!` 才算过 | PDF 生成且无未定义引用 |
 | 5 数页 | 数 PDF 页数，对照期刊上限（含参考文献、作者简介） | 不超过上限 |
-| 6 查引用 | `.bib` 条目齐全、正文每条引用有讨论、无 `?` | 引用与正文一一对应 |
-| 7 查格式与文字 | `chktex 论文.tex`；文字按 `<kf-standard>/references/writing.md` 与 [text-quality](text-quality.md) | 0 error，warning 逐条判断 |
+| 6 查引用 | `python scripts/check_citations.py 论文.tex --pdf 论文.pdf`；`.bib` 条目齐全、正文每条引用有讨论 | 0 error，引用编号按首次出现顺序 |
+| 7 查格式与文字 | 版式按 `<kf-standard>/references/writing.md`「论文格式」，`chktex 论文.tex` 查语法；`check_tex_source.py` 查源码注释；文字按同一份 writing.md 与 [text-quality](text-quality.md) | 0 error，warning 逐条判断 |
 
 `latexmk` 依赖 perl；本机 perl 缺失时 `latexmk` 起不来，用第 4 步的三条命令。`pdftotext`、`chktex` 随 MiKTeX 提供。
 
@@ -43,15 +43,16 @@ python scripts/tex_diff.py 旧.tex 新.tex --json data/修订.json --fail-on-cha
 ## 换期刊模板
 
 1. 先找官方模板：IEEE 期刊用 Author Center 的 Template Selector（Transactions/Journals 用 `IEEEtran`）；其他出版商看 Author Guidelines 的 LaTeX 包。
-2. 对照一篇该刊已发表论文的版式（首页脚注、作者简介、页眉、图表字号），不只看模板说明；官方清单与实际排版不一致时以实际排版为准。
-3. 模板与样例放项目 `bin/reference_docs/`，不放进本仓。
+2. 对照一篇该刊已发表论文的版式（首页脚注、作者简介、页眉、图表字号），不只看模板说明；官方清单与实际排版不一致时以实际排版为准。版式判定以 `kf-standard` 的「论文格式」为准，LaTeX 格式修订调 `academic-writing-skill` 的 `latex-paper-en`。
+3. 模板与样例放项目 `docs/reference_docs/`，不放进本仓。
 4. 换模板后重排一次再数页，页数按编译结果算。
 
 ## 引用补充
 
 1. 优先近三年、目标期刊或同领域期刊的论文；每条新引用在正文有引用点与一句讨论，不堆一串键。
 2. 元数据用 DOI 到 CrossRef 核对，不凭记忆写卷期页码；核对后在 `.bib` 里补齐 `doi`。
-3. 引完执行一次 `tex_diff.py`，看引用键的增删；`\cite` 里没有的键、`.bib` 里没有的条目都要清零。
+3. 引完重新执行 `bibtex → pdflatex ×2`，再执行 `python scripts/check_citations.py 论文.tex --pdf 论文.pdf`：编号按正文首次出现顺序排、`.aux` 与 `.bbl` 顺序一致、`.bib` 条目齐全；随后用 `tex_diff.py` 看引用键增删。
+4. 报告里的 warning（未被引用的 `.bib` 条目、重复题名）逐条判断，废弃条目删掉，重复题名合并。
 
 ## 外部能力：academic-writing-skill
 
@@ -80,6 +81,8 @@ python scripts/tex_diff.py 旧.tex 新.tex --json data/修订.json --fail-on-cha
 - [ ] 每个图/表有 caption、label，正文有 `\ref`
 - [ ] 有 `tex_diff` 报告，新增/删除/改写逐条核对
 - [ ] 新引用在正文有讨论，DOI 核对过，引用键增删与预期一致
+- [ ] `check_citations.py` 0 error，引用编号按正文首次出现顺序
+- [ ] `check_tex_source.py` 0 error，源码里没有给 agent 看的注释
 - [ ] 文字检查 0 error（`text_consistency.py --root <项目>`）
 
 ## 本文件不覆盖

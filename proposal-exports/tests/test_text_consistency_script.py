@@ -22,7 +22,7 @@ def _project(tmp_path: Path):
 
 
 def test_scan_skips_dependencies_and_history(tmp_path: Path) -> None:
-    for rel in ("node_modules", "bin/reference_docs/technical_solution_docs"):
+    for rel in ("node_modules", "docs/reference_docs/technical_solution_docs"):
         folder = tmp_path / rel
         folder.mkdir(parents=True)
         (folder / "a.md").write_text("随着时代的发展，问题自然会解决。\n", encoding="utf-8")
