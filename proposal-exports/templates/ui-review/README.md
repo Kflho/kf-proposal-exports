@@ -5,7 +5,7 @@
 ## 前置
 
 1. 目标应用带 `--remote-debugging-port=9222` 启动。Obsidian 的启动命令示例：
-   `"D:\Software\Common\Obsidian\Obsidian.exe" --remote-debugging-port=9222`
+   `"<Obsidian 安装路径>\Obsidian.exe" --remote-debugging-port=9222`
 2. 本机装有 `kf-personal-service`；脚本通过它的 `scripts/ui/cdp.py` 连接。找不到时用 `--service` 指定目录。
 3. 本机装有 `websocket-client`；缺少时 `cdp.py` 会给出安装命令。
 
