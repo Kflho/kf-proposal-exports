@@ -226,7 +226,7 @@ Markdown 标题；按 R1–R9 报「依赖上下文 / 方位词 / 口语标签 /
 
 ## 语言风格与情景匹配
 
-规范见 `<kf-standard>/references/writing.md`「语言风格与情景匹配」：情景与语体的对应、学术语体判据、AI 痕迹按 technical / academic / official / marketing 分层都在那一节，本文件不再复述。
+情景与语体的对应、学术语体判据、AI 痕迹按 technical / academic / official / marketing 分层，规范原文都在 `<kf-standard>` 的 `writing.md`，本文件不再复述。
 
 ```bash
 python scripts/text_consistency.py --root <项目> --register academic --warnings
